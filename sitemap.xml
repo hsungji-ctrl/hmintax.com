@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hmintax.com/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://hmintax.com/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hmintax.com/column/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://hmintax.com/column/yellow-umbrella-cancellation-before-closure/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://hmintax.com/column/simplified-taxpayer-vat-filing-exemption/</loc><lastmod>2026-11-27</lastmod></url>
@@ -14,4 +14,6 @@
   <url><loc>https://hmintax.com/column/corporation-setup-before-registration/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://hmintax.com/column/business-incorporation-company-money/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://hmintax.com/column/academy-tax-first-two-years/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://hmintax.com/calc/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hmintax.com/calc/annuity-gift/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
