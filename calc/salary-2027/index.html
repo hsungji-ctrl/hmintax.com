@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- © 2026 세무회계 해민(대표세무사 백민희), https://hmintax.com 이 계산기의 화면과 계산 프로그램은 저작물입니다. 허락 없는 복제, 배포, 다른 사이트 게시를 금합니다. -->
 <link rel="canonical" href="https://hmintax.com/calc/salary-2027/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -16,6 +17,21 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+(function () {
+  if (window.top === window.self) return;
+  var same = false;
+  try { same = window.top.location.host === window.location.host; } catch (e) {}
+  if (same) return;
+  document.documentElement.style.display = 'none';
+  window.addEventListener('DOMContentLoaded', function () {
+    document.body.innerHTML = '<p style="margin:40px 20px;text-align:center;font:16px/1.7 sans-serif;color:#1f2937">' +
+      '이 계산기는 세무회계 해민 홈페이지에서만 쓸 수 있습니다.<br>' +
+      '<a href="https://hmintax.com/calc/salary-2027/" target="_top" rel="noopener">hmintax.com에서 계산기 열기</a></p>';
+    document.documentElement.style.display = '';
+  });
+})();
+</script>
 <title>2027 연봉 실수령액 계산기 | 세무회계 해민</title>
 <meta name="description" content="2027년 4대보험 요율(고용보험은 정부안)과 지금 쓰는 근로소득 간이세액표로 한 달 실수령액을 추정해 봅니다. 세무회계 해민, 대표세무사 백민희.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -554,6 +570,7 @@
     <b>이 결과는 추정이며 실제 급여명세서 금액과 다를 수 있습니다.</b> 회사의 원천징수 방식, 상여금과 수당, 보험료 정산에 따라 달라지고 연말정산 결과는 들어 있지 않습니다.
   </div>
   <p class="sign">세무회계 해민, 대표세무사 백민희<small>경기도 의정부시 문충로 92 (고산동) 고산법조타워 903호</small></p>
+  <p style="margin:14px 0 0;text-align:center;font-size:0.78rem;line-height:1.6;color:#6b7280">© 2026 세무회계 해민. 이 계산기의 화면과 계산 프로그램은 저작물입니다.<br>허락 없이 복제하거나 다른 곳에 올릴 수 없습니다.</p>
 </main>
 
 <a class="dock" id="dock" href="#hero">

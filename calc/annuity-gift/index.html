@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>매달 주는 증여, 유기정기금증여 세금 계산기 | 세무회계 해민</title>
 <meta name="description" content="자녀에게 매달 일정한 돈을 주기로 약정했을 때(유기정기금) 증여세가 얼마인지 계산해 봅니다. 세무회계 해민, 대표세무사 백민희.">
+<!-- © 2026 세무회계 해민(대표세무사 백민희), https://hmintax.com 이 계산기의 화면과 계산 프로그램은 저작물입니다. 허락 없는 복제, 배포, 다른 사이트 게시를 금합니다. -->
 <link rel="canonical" href="https://hmintax.com/calc/annuity-gift/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -18,6 +19,21 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+(function () {
+  if (window.top === window.self) return;
+  var same = false;
+  try { same = window.top.location.host === window.location.host; } catch (e) {}
+  if (same) return;
+  document.documentElement.style.display = 'none';
+  window.addEventListener('DOMContentLoaded', function () {
+    document.body.innerHTML = '<p style="margin:40px 20px;text-align:center;font:16px/1.7 sans-serif;color:#1f2937">' +
+      '이 계산기는 세무회계 해민 홈페이지에서만 쓸 수 있습니다.<br>' +
+      '<a href="https://hmintax.com/calc/annuity-gift/" target="_top" rel="noopener">hmintax.com에서 계산기 열기</a></p>';
+    document.documentElement.style.display = '';
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
@@ -279,6 +295,7 @@ footer .disclaimer strong { color: var(--warn-ink); font-size: 1.12rem; }
     <p class="sign">세무회계 해민, 대표세무사 백민희</p>
     <p class="disclaimer">이 계산기는 2026년 12월 현재 법령을 단순하게 적용한 <strong>추정</strong>이며, <strong>실제 세액과 다를 수 있습니다.</strong> 세금은 가족 관계, 이전 증여, 약정 내용에 따라 달라지므로 <strong>실행 전에 반드시 개별 검토가 필요합니다.</strong> 계산 결과는 세무 자문이나 신고 대행이 아닙니다.</p>
   </footer>
+  <p style="margin:14px 0 0;text-align:center;font-size:0.78rem;line-height:1.6;color:#6b7280">© 2026 세무회계 해민. 이 계산기의 화면과 계산 프로그램은 저작물입니다.<br>허락 없이 복제하거나 다른 곳에 올릴 수 없습니다.</p>
 </main>
 
 <script>
