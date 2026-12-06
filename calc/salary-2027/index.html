@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://hmintax.com/calc/salary-2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="세무회계 해민">
+<meta property="og:title" content="2027 연봉 실수령액 계산기 | 세무회계 해민">
+<meta property="og:description" content="연봉을 넣으면 2027년 4대보험 요율과 근로소득 간이세액표로 한 달에 받는 금액을 추정해 봅니다.">
+<meta property="og:url" content="https://hmintax.com/calc/salary-2027/">
+<meta property="og:image" content="https://hmintax.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>2027 연봉 실수령액 계산기 | 세무회계 해민</title>
+<meta name="description" content="2027년 4대보험 요율(고용보험은 정부안)과 지금 쓰는 근로소득 간이세액표로 한 달 실수령액을 추정해 봅니다. 세무회계 해민, 대표세무사 백민희.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    color-scheme: light;
+    --navy-950: #081a3d;
+    --navy-900: #0e2552;
+    --navy-800: #15326a;
+    --navy-700: #1a3c77;
+    --navy-600: #2f5fb3;   /* 막대 채움 (OKLCH L 0.50, 흰 바탕 대비 3:1 이상) */
+    --navy-200: #c9d6ec;
+    --navy-100: #e3eaf5;   /* 막대 바탕 = 같은 색의 옅은 단계 */
+    --navy-50:  #f3f6fb;
+    --ink: #13213f;
+    --ink-2: #44526e;
+    --muted: #66748f;
+    --line: #dde4ef;
+    --white: #ffffff;
+    --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --shadow-card:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 1px 2px rgba(14,37,82,.06),
+      0 8px 20px rgba(14,37,82,.07),
+      0 28px 52px -18px rgba(14,37,82,.18);
+    --shadow-raised:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 0 0 1px rgba(26,60,119,.10),
+      0 2px 4px rgba(14,37,82,.10),
+      0 6px 12px -4px rgba(14,37,82,.12);
+    --shadow-pressed:
+      inset 0 2px 5px rgba(14,37,82,.14),
+      inset 0 0 0 1px rgba(26,60,119,.14);
+    --radius-card: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(47,95,179,.13), transparent 60%),
+      radial-gradient(760px 520px at 100% 10%, rgba(26,60,119,.10), transparent 62%),
+      linear-gradient(180deg, #f7f9fd 0%, #eef2f9 100%);
+    min-height: 100vh;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 56px; }
+
+  /* 머리 */
+  .top { margin-bottom: 26px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 700; color: var(--navy-700);
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    background: linear-gradient(180deg, #fff, #f1f5fb);
+    box-shadow: var(--shadow-raised);
+  }
+  .brand .mark {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: linear-gradient(145deg, #3a68b8, var(--navy-800));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 4px rgba(14,37,82,.3);
+    display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800;
+  }
+  h1 {
+    margin: 16px 0 8px; font-size: clamp(26px, 4.6vw, 38px); line-height: 1.25;
+    letter-spacing: -0.02em; font-weight: 800; color: var(--navy-900);
+  }
+  h1 .yr { color: var(--navy-600); }
+  .lead { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 640px; }
+  .rate-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+  .rate-pills li {
+    font-size: 13px; font-weight: 600; color: var(--navy-800);
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.75);
+    box-shadow: 0 0 0 1px rgba(26,60,119,.12), 0 1px 2px rgba(14,37,82,.06);
+  }
+  .rate-pills b { font-weight: 800; }
+
+  /* 배치 */
+  .grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: minmax(340px, 410px) 1fr; gap: 24px; }
+    .result-col { position: sticky; top: 20px; }
+  }
+
+  .card {
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+    border: 1px solid rgba(26,60,119,.07);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 24px 22px;
+  }
+  .card h2 { margin: 0 0 18px; font-size: 18px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.01em; }
+
+  /* 입력 */
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+  .label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .label { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .label-aside { font-size: 13px; color: var(--muted); }
+  .hint { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
+  .money-input {
+    display: flex; align-items: center; gap: 8px;
+    border-radius: 14px; padding: 0 16px;
+    background: linear-gradient(180deg, #f3f6fb, #f8fafd);
+    box-shadow: var(--shadow-pressed);
+    transition: box-shadow .15s;
+  }
+  .money-input:focus-within { box-shadow: inset 0 2px 5px rgba(14,37,82,.12), 0 0 0 2px var(--navy-600); }
+  .money-input input {
+    flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; outline: none;
+    font: inherit; font-size: 20px; font-weight: 700; color: var(--navy-900);
+    padding: 14px 0; text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .money-input input::placeholder { color: #a3aec2; font-weight: 500; }
+  .money-input .unit { font-size: 15px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .korean-amount { margin: 7px 2px 0; font-size: 13px; font-weight: 600; color: var(--navy-600); min-height: 20px; text-align: right; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip, .seg button, .step-btn, .cta-btn { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chip {
+    border: 0; border-radius: 999px; padding: 8px 13px; min-height: 38px;
+    font-size: 14px; font-weight: 700; color: var(--navy-800);
+    background: linear-gradient(180deg, #ffffff, #eef2f9);
+    box-shadow: var(--shadow-raised);
+    transition: transform .08s, box-shadow .15s, background .15s;
+  }
+  .chip:hover { background: linear-gradient(180deg, #ffffff, #e6ecf6); }
+  .chip:active { transform: translateY(1px); box-shadow: var(--shadow-pressed); }
+  .chip[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(180deg, #3a68b8, var(--navy-700));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 8px -2px rgba(14,37,82,.45), 0 0 0 1px var(--navy-800);
+  }
+
+  .seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+    border-radius: 14px; background: linear-gradient(180deg, #eef2f8, #f5f7fb);
+    box-shadow: var(--shadow-pressed);
+  }
+  .seg button {
+    border: 0; border-radius: 11px; padding: 10px 8px; min-height: 42px;
+    font-size: 14px; font-weight: 700; color: var(--ink-2); background: transparent;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+  .seg button[aria-pressed="true"] {
+    color: var(--navy-900);
+    background: linear-gradient(180deg, #ffffff, #f4f7fc);
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(14,37,82,.12), 0 4px 10px -4px rgba(14,37,82,.25);
+  }
+
+  .stepper {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 6px; border-radius: 16px;
+    background: linear-gradient(180deg, #f3f6fb, #f8fafd);
+    box-shadow: var(--shadow-pressed);
+  }
+  .step-btn {
+    width: 46px; height: 46px; border: 0; border-radius: 13px;
+    font-size: 22px; font-weight: 700; line-height: 1; color: var(--navy-700);
+    background: linear-gradient(180deg, #ffffff, #edf1f8);
+    box-shadow: var(--shadow-raised);
+    transition: transform .08s, box-shadow .15s;
+  }
+  .step-btn:active:not([aria-disabled="true"]) { transform: translateY(1px); box-shadow: var(--shadow-pressed); }
+  .step-btn[aria-disabled="true"] { color: #b4bdcd; cursor: not-allowed; box-shadow: 0 0 0 1px rgba(26,60,119,.07); background: #f1f4f9; }
+  .step-val { flex: 1; text-align: center; font-size: 20px; font-weight: 800; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+  .step-val small { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-left: 2px; }
+
+  :focus-visible { outline: 2px solid var(--navy-600); outline-offset: 2px; }
+
+  /* 결과: 큰 숫자 카드 */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    color: #fff; border-radius: 26px; padding: 26px 24px 22px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, #3d6cbc 0%, var(--navy-700) 46%, var(--navy-900) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -3px 0 rgba(0,0,0,.18),
+      0 2px 4px rgba(8,26,61,.18),
+      0 14px 28px -8px rgba(8,26,61,.45),
+      0 34px 60px -24px rgba(8,26,61,.55);
+  }
+  .hero::before {               /* 위쪽 윤기 */
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 55%;
+    background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0));
+    border-radius: 26px 26px 0 0; z-index: -1; pointer-events: none;
+  }
+  .hero::after {                /* 오른쪽 위 둥근 빛 */
+    content: ""; position: absolute; width: 260px; height: 260px; right: -90px; top: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.22), rgba(255,255,255,0) 62%);
+    z-index: -1; pointer-events: none;
+  }
+  .hero-label { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.82); }
+  .hero-num {
+    margin: 4px 0 2px; font-size: clamp(44px, 9vw, 58px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+    text-shadow: 0 2px 0 rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.22);
+    white-space: nowrap;
+  }
+  .hero-num .won { font-size: .48em; font-weight: 700; margin-left: 4px; letter-spacing: 0; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,.82); }
+  .hero-sub b { color: #fff; font-weight: 700; }
+  .meter { margin-top: 18px; }
+  .meter-top { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.85); margin-bottom: 7px; }
+  .meter-top b { color: #fff; font-weight: 800; }
+  .meter-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 999px; background: #ffffff; width: 0; transition: width .45s cubic-bezier(.2,.7,.2,1); }
+  .hero-empty .hero-num { opacity: .55; }
+
+  .result-col { display: grid; gap: 20px; }
+
+  /* 공제 내역 */
+  .ded-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .ded-head { flex-wrap: wrap; }
+  .ded-head h2 { margin: 0; white-space: nowrap; }
+  .ded-total { font-size: 15px; color: var(--ink-2); white-space: nowrap; }
+  .ded-total b { font-size: 18px; color: var(--navy-900); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ded-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .warn {
+    margin: 8px 0 0; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--navy-800);
+    background: var(--navy-50); box-shadow: inset 0 0 0 1px var(--navy-200);
+  }
+  .warn::before { content: "ⓘ "; font-weight: 800; }
+  .warn[hidden] { display: none; }
+  #calc-warn { margin: 0 0 12px; }
+  .hero-num.long { font-size: clamp(30px, 7.4vw, 44px); }
+  .group { margin-top: 14px; }
+  .group-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 2px; border-bottom: 1px solid var(--line);
+    font-size: 14px; font-weight: 800; color: var(--navy-800);
+  }
+  .group-head span:last-child { font-variant-numeric: tabular-nums; }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; row-gap: 6px;
+    padding: 11px 2px; border-bottom: 1px dashed #e6ebf3; border-radius: 8px; outline-offset: 0;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .row-name .rate { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .tag {
+    display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; vertical-align: 1px;
+    font-size: 11px; font-weight: 700; color: var(--navy-700); background: var(--navy-100);
+  }
+  .row-amt { font-size: 16px; font-weight: 700; color: var(--navy-900); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--navy-100); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--navy-600); transition: width .45s cubic-bezier(.2,.7,.2,1), background .15s; }
+  .row:hover .bar i, .row:focus-visible .bar i { background: var(--navy-700); }
+  .credit {
+    grid-column: 1 / -1; font-size: 13px; color: var(--navy-600); font-weight: 600;
+    display: flex; justify-content: space-between;
+  }
+  .credit[hidden] { display: none; }
+
+  /* 상담 안내 */
+  .cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .cta p { margin: 0; font-size: 15px; color: var(--ink-2); flex: 1 1 240px; }
+  .cta p b { color: var(--navy-900); }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    padding: 13px 20px; border-radius: 14px; font-size: 15px; font-weight: 800; color: #fff;
+    background: linear-gradient(180deg, #3a68b8, var(--navy-700));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.15), 0 8px 18px -6px rgba(14,37,82,.55);
+    transition: transform .08s, box-shadow .15s;
+  }
+  .cta-btn:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.15), 0 12px 22px -6px rgba(14,37,82,.6); }
+  .cta-btn:active { transform: translateY(1px); }
+
+  /* 계산 기준 */
+  details.card { padding: 0; margin-top: 24px; }
+  details summary {
+    list-style: none; cursor: pointer; padding: 20px 22px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-size: 16px; font-weight: 800; color: var(--navy-900);
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary .chev {
+    width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex: none;
+    background: linear-gradient(180deg, #fff, #eef2f8); box-shadow: var(--shadow-raised);
+    transition: transform .2s; color: var(--navy-700); font-size: 14px;
+  }
+  details[open] summary .chev { transform: rotate(180deg); }
+  .basis { padding: 0 22px 22px; }
+  .basis table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .basis th, .basis td { text-align: left; vertical-align: top; padding: 10px 8px; border-top: 1px solid var(--line); }
+  .basis th { width: 9.5em; color: var(--navy-800); font-weight: 700; white-space: nowrap; }
+  .basis td { color: var(--ink-2); }
+  .basis ul { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+  .basis li { margin: 4px 0; }
+
+  /* 맺음 */
+  .notice {
+    margin-top: 24px; padding: 18px 20px; border-radius: 16px;
+    background: linear-gradient(180deg, #ffffff, #f5f8fc);
+    box-shadow: 0 0 0 1px rgba(26,60,119,.12), 0 6px 14px -8px rgba(14,37,82,.2);
+    font-size: 14px; color: var(--ink-2);
+  }
+  .notice b { color: var(--navy-900); }
+  .sign { margin-top: 18px; text-align: center; font-size: 15px; font-weight: 800; color: var(--navy-800); }
+  .sign small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+  /* 툴팁 */
+  .tip {
+    position: fixed; z-index: 50; pointer-events: none; opacity: 0; transform: translateY(4px);
+    transition: opacity .12s, transform .12s;
+    background: var(--navy-950); color: #fff; border-radius: 10px; padding: 8px 11px;
+    box-shadow: 0 10px 24px -6px rgba(8,26,61,.5); font-size: 13px; max-width: 240px;
+  }
+  .tip.show { opacity: 1; transform: translateY(0); }
+  .tip strong { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tip span { color: rgba(255,255,255,.75); }
+
+  /* 휴대폰: 결과가 화면 아래에 있을 때 보이는 띠 */
+  .dock { display: none; }
+  @media (max-width: 899px) {
+    .wrap { padding-bottom: 96px; }
+    .dock {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+      padding: 12px 16px; min-height: 56px; border-radius: 16px; color: #fff; text-decoration: none;
+      background: linear-gradient(180deg, #2d5aa6, var(--navy-800));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 26px -6px rgba(8,26,61,.55);
+      transform: translateY(150%); visibility: hidden;
+      transition: transform .25s cubic-bezier(.2,.7,.2,1), visibility .25s;
+    }
+    .dock.show { transform: none; visibility: visible; }
+    .dock-l { font-size: 13px; color: rgba(255,255,255,.85); }
+    .dock-v { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .dock-go { font-size: 13px; font-weight: 700; white-space: nowrap; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.16); }
+  }
+  html { scroll-behavior: smooth; }
+
+  /* 계산 기능(자바스크립트)이 꺼진 앱(HTML 뷰어, 미리보기)에서만 보이는 안내 */
+  .noscript-note {
+    margin: 0 0 20px; padding: 14px 16px; border-radius: 14px;
+    font-size: 16px; font-weight: 800; color: #fff; text-align: center;
+    background: linear-gradient(180deg, #2d5aa6, var(--navy-800));
+    box-shadow: 0 8px 18px -8px rgba(8,26,61,.55);
+  }
+
+  /* 홈페이지(hmintax.com/calc/salary/)에 올릴 때 calc_build.py가 맨 위에 넣는 「세금 계산기 목록」 링크 */
+  main > p > a[href="/calc/"] { color: var(--navy-700); font-weight: 700; text-decoration: none; }
+  main > p > a[href="/calc/"]::before { content: "← "; }
+  main > p > a[href="/calc/"]:hover { text-decoration: underline; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 40px; }
+    .card { padding: 20px 16px; border-radius: 20px; }
+    .hero { padding: 22px 18px 20px; border-radius: 22px; }
+    .basis { padding: 0 16px 18px; }
+    details summary { padding: 18px 16px; }
+    .basis th { white-space: normal; width: 6.5em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <noscript><p class="noscript-note">크롬으로 열어주세요</p></noscript>
+  <p style="margin:18px 0 0;font-size:0.92rem"><a href="/calc/">세금 계산기 목록</a></p>
+  <header class="top">
+    <span class="brand"><span class="mark" aria-hidden="true">해</span>세무회계 해민</span>
+    <h1><span class="yr">2027</span> 연봉 실수령액 계산기</h1>
+    <p class="lead">연봉을 넣으면 2027년 4대보험 요율과 지금 쓰는 근로소득 간이세액표(2026년 2월 개정)로 한 달에 받는 금액을 바로 계산합니다.</p>
+    <ul class="rate-pills" aria-label="2027년 적용 요율">
+      <li>국민연금 <b>5%</b></li>
+      <li>건강보험 <b>3.595%</b></li>
+      <li>장기요양 <b>건강보험료의 13.90%</b></li>
+      <li>고용보험 <b>1.0%</b><span class="tag">정부안</span></li>
+    </ul>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">급여 정보</h2>
+
+      <div class="field">
+        <div class="label-row"><label class="label" for="annual">연봉</label><span class="label-aside">세전 금액</span></div>
+        <div class="money-input">
+          <input id="annual" inputmode="numeric" autocomplete="off" placeholder="예: 50,000,000" value="50,000,000" aria-describedby="annual-kr">
+          <span class="unit">원</span>
+        </div>
+        <p class="korean-amount" id="annual-kr" aria-live="off"></p>
+        <div class="chips" role="group" aria-label="연봉 빠른 입력">
+          <button type="button" class="chip" data-won="30000000">3,000만</button>
+          <button type="button" class="chip" data-won="40000000">4,000만</button>
+          <button type="button" class="chip" data-won="50000000">5,000만</button>
+          <button type="button" class="chip" data-won="60000000">6,000만</button>
+          <button type="button" class="chip" data-won="80000000">8,000만</button>
+          <button type="button" class="chip" data-won="100000000">1억</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><span class="label" id="sev-l">퇴직금</span></div>
+        <div class="seg" role="group" aria-labelledby="sev-l">
+          <button type="button" data-sev="0" aria-pressed="true">연봉과 별도</button>
+          <button type="button" data-sev="1" aria-pressed="false">연봉에 포함</button>
+        </div>
+        <p class="hint" id="sev-hint">연봉을 12개월로 나눠 월급을 계산합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><label class="label" for="nontax">비과세 금액</label><span class="label-aside">한 달 기준</span></div>
+        <div class="money-input">
+          <input id="nontax" inputmode="numeric" autocomplete="off" value="200,000" aria-describedby="nontax-hint nontax-warn">
+          <span class="unit">원</span>
+        </div>
+        <p class="hint" id="nontax-hint">식대는 한 달 20만원까지 비과세입니다. 비과세 금액에는 4대보험과 소득세가 붙지 않습니다.</p>
+        <p class="warn" id="nontax-warn" hidden></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><span class="label" id="fam-l">부양가족 수</span><span class="label-aside">본인 포함</span></div>
+        <div class="stepper" role="group" aria-labelledby="fam-l">
+          <button type="button" class="step-btn" data-step="family" data-d="-1" aria-label="부양가족 한 명 줄이기">−</button>
+          <output class="step-val" id="family-v" aria-live="polite">1<small>명</small></output>
+          <button type="button" class="step-btn" data-step="family" data-d="1" aria-label="부양가족 한 명 늘리기">+</button>
+        </div>
+        <p class="hint">본인과 배우자, 기본공제를 받는 가족을 모두 셉니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><span class="label" id="kid-l">8세 이상 20세 이하 자녀</span></div>
+        <div class="stepper" role="group" aria-labelledby="kid-l">
+          <button type="button" class="step-btn" data-step="children" data-d="-1" aria-label="자녀 한 명 줄이기">−</button>
+          <output class="step-val" id="children-v" aria-live="polite">0<small>명</small></output>
+          <button type="button" class="step-btn" data-step="children" data-d="1" aria-label="자녀 한 명 늘리기">+</button>
+        </div>
+        <p class="hint" id="kid-hint">위 부양가족 수에 들어 있는 자녀 가운데 8세 이상 20세 이하인 자녀 수입니다.</p>
+      </div>
+    </section>
+
+    <div class="result-col">
+      <section class="hero" id="hero" aria-labelledby="hero-l">
+        <div class="hero-label" id="hero-l">한 달 예상 실수령액</div>
+        <div class="hero-num"><span id="net">0</span><span class="won">원</span></div>
+        <div class="hero-sub" id="hero-sub">연봉을 넣으면 바로 계산됩니다.</div>
+        <div class="meter" aria-hidden="true">
+          <div class="meter-top"><span>세전 월급 가운데 받는 몫</span><b id="ratio">0%</b></div>
+          <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ded-h">
+        <div class="ded-head">
+          <h2 id="ded-h">한 달 공제 내역</h2>
+          <div class="ded-total">합계 <b id="ded-total">0원</b></div>
+        </div>
+        <p class="ded-note">막대 길이는 공제 합계에서 각 항목이 차지하는 몫입니다.</p>
+        <p class="warn" id="calc-warn" hidden></p>
+
+        <div class="group">
+          <div class="group-head"><span>4대보험</span><span id="ins-total">0원</span></div>
+          <div class="row" tabindex="0" data-key="pension">
+            <div class="row-name">국민연금<span class="rate">5%</span></div>
+            <div class="row-amt" id="amt-pension">0원</div>
+            <div class="bar"><i id="bar-pension"></i></div>
+          </div>
+          <div class="row" tabindex="0" data-key="health">
+            <div class="row-name">건강보험<span class="rate">3.595%</span></div>
+            <div class="row-amt" id="amt-health">0원</div>
+            <div class="bar"><i id="bar-health"></i></div>
+          </div>
+          <div class="row" tabindex="0" data-key="ltc">
+            <div class="row-name">장기요양보험<span class="rate">건강보험료의 13.90%</span></div>
+            <div class="row-amt" id="amt-ltc">0원</div>
+            <div class="bar"><i id="bar-ltc"></i></div>
+          </div>
+          <div class="row" tabindex="0" data-key="employment">
+            <div class="row-name">고용보험<span class="rate">1.0%</span><span class="tag">정부안</span></div>
+            <div class="row-amt" id="amt-employment">0원</div>
+            <div class="bar"><i id="bar-employment"></i></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head"><span>세금</span><span id="tax-total">0원</span></div>
+          <div class="row" tabindex="0" data-key="incomeTax">
+            <div class="row-name">근로소득세<span class="rate">간이세액표</span></div>
+            <div class="row-amt" id="amt-incomeTax">0원</div>
+            <div class="credit" id="credit-line" hidden><span>자녀세액공제 반영</span><span id="credit-amt"></span></div>
+            <div class="bar"><i id="bar-incomeTax"></i></div>
+          </div>
+          <div class="row" tabindex="0" data-key="localTax">
+            <div class="row-name">지방소득세<span class="rate">소득세의 10%</span></div>
+            <div class="row-amt" id="amt-localTax">0원</div>
+            <div class="bar"><i id="bar-localTax"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card cta" aria-label="상담 안내">
+        <p><b>직원 급여 신고나 4대보험, 연말정산</b>이 걱정되시면 세무회계 해민에 문의해 주세요.</p>
+        <a class="cta-btn" href="https://hmintax.com/#contact">상담 문의하기 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </div>
+
+  <details class="card">
+    <summary>계산 기준 (2027년 1월 기준)<span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="basis">
+      <table>
+        <tr><th>국민연금</th><td>기준소득월액의 5% (2027년 근로자 부담분). 기준소득월액 상한 659만원, 하한 41만원은 2026년 7월부터 2027년 6월까지 적용하는 금액이며 2027년 7월에 다시 정해집니다.</td></tr>
+        <tr><th>건강보험</th><td>보수월액의 7.19% 가운데 근로자 부담분 절반(3.595%). 2027년 보험료율은 2026년과 같습니다(2026년 9월 건강보험정책심의위원회 결정).</td></tr>
+        <tr><th>장기요양보험</th><td>건강보험료의 13.90% (장기요양보험료율 0.9994% ÷ 건강보험료율 7.19%). 2027년 장기요양보험료율은 2026년 10월 장기요양위원회 결정 기준입니다.</td></tr>
+        <tr><th>고용보험</th><td>실업급여 보험료 근로자 부담분 1.0%. 2027년 정부 개편안 기준이며 확정 전입니다. 지금 요율은 0.9%입니다.</td></tr>
+        <tr><th>근로소득세</th><td>소득세법 시행령 별표 2 근로소득 간이세액표(2026년 2월 27일 개정)로 계산합니다. 2027년 간이세액표가 새로 나오면 달라질 수 있습니다. 원천징수 비율은 100%로 봅니다.</td></tr>
+        <tr><th>자녀세액공제</th><td>8세 이상 20세 이하 자녀가 1명이면 20,830원, 2명이면 45,830원, 3명 이상이면 45,830원에 2명을 넘는 자녀 1명마다 33,330원을 더해 간이세액에서 뺍니다.</td></tr>
+        <tr><th>지방소득세</th><td>근로소득세의 10%.</td></tr>
+      </table>
+      <ul>
+        <li>연봉을 12개월(퇴직금 포함이면 13개월)로 나눠 매달 같은 금액을 받는다고 봅니다. 상여금이나 수당이 따로 나오면 달라집니다.</li>
+        <li>4대보험료와 세금은 10원 미만을 버립니다.</li>
+        <li>월급이 아주 많거나 적으면 건강보험료 상한·하한 때문에 실제 금액과 다를 수 있습니다.</li>
+        <li>매달 떼는 세금은 미리 내는 금액이고, 1년 세금은 연말정산에서 다시 정산합니다.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="notice">
+    <b>이 결과는 추정이며 실제 급여명세서 금액과 다를 수 있습니다.</b> 회사의 원천징수 방식, 상여금과 수당, 보험료 정산에 따라 달라지고 연말정산 결과는 들어 있지 않습니다.
+  </div>
+  <p class="sign">세무회계 해민, 대표세무사 백민희<small>경기도 의정부시 문충로 92 (고산동) 고산법조타워 903호</small></p>
+</main>
+
+<a class="dock" id="dock" href="#hero">
+  <span><span class="dock-l">한 달 예상 실수령액</span><br><span class="dock-v" id="dock-net">0원</span></span>
+  <span class="dock-go">공제 내역 보기 <span aria-hidden="true">↓</span></span>
+</a>
+<div class="tip" id="tip" aria-hidden="true"><strong></strong><span></span></div>
+<p class="sr-only" id="sr" aria-live="polite"></p>
+
+<script id="engine">
+/* 2027 연봉 실수령액 계산 엔진
+   - 국민연금 5%: 국민연금법 부칙(법률 제20903호, 2025.4.2.) 제4조 제1항 제2호 「2027년은 1만분의 500」
+   - 기준소득월액 상한 659만원·하한 41만원: 2026.7~2027.6 적용(보건복지부 국민연금심의위원회)
+   - 건강보험 7.19%(2027 동결, 2026.9.8 건정심), 장기요양보험료율 0.9994%(2026.10.30 장기요양위원회)
+   - 고용보험 실업급여 근로자 1.0%: 2027년 정부 개편안(확정 전)
+   - 근로소득세: 소득세법 시행령 별표 2(2026.2.27 개정) 근로소득 간이세액표 */
+(function (root) {
+  'use strict';
+  var TABLE = {"rows":[[770,0,0,0,0,0,0,0,0,0,0,0],[775,0,0,0,0,0,0,0,0,0,0,0],[780,0,0,0,0,0,0,0,0,0,0,0],[785,0,0,0,0,0,0,0,0,0,0,0],[790,0,0,0,0,0,0,0,0,0,0,0],[795,0,0,0,0,0,0,0,0,0,0,0],[800,0,0,0,0,0,0,0,0,0,0,0],[805,0,0,0,0,0,0,0,0,0,0,0],[810,0,0,0,0,0,0,0,0,0,0,0],[815,0,0,0,0,0,0,0,0,0,0,0],[820,0,0,0,0,0,0,0,0,0,0,0],[825,0,0,0,0,0,0,0,0,0,0,0],[830,0,0,0,0,0,0,0,0,0,0,0],[835,0,0,0,0,0,0,0,0,0,0,0],[840,0,0,0,0,0,0,0,0,0,0,0],[845,0,0,0,0,0,0,0,0,0,0,0],[850,0,0,0,0,0,0,0,0,0,0,0],[855,0,0,0,0,0,0,0,0,0,0,0],[860,0,0,0,0,0,0,0,0,0,0,0],[865,0,0,0,0,0,0,0,0,0,0,0],[870,0,0,0,0,0,0,0,0,0,0,0],[875,0,0,0,0,0,0,0,0,0,0,0],[880,0,0,0,0,0,0,0,0,0,0,0],[885,0,0,0,0,0,0,0,0,0,0,0],[890,0,0,0,0,0,0,0,0,0,0,0],[895,0,0,0,0,0,0,0,0,0,0,0],[900,0,0,0,0,0,0,0,0,0,0,0],[905,0,0,0,0,0,0,0,0,0,0,0],[910,0,0,0,0,0,0,0,0,0,0,0],[915,0,0,0,0,0,0,0,0,0,0,0],[920,0,0,0,0,0,0,0,0,0,0,0],[925,0,0,0,0,0,0,0,0,0,0,0],[930,0,0,0,0,0,0,0,0,0,0,0],[935,0,0,0,0,0,0,0,0,0,0,0],[940,0,0,0,0,0,0,0,0,0,0,0],[945,0,0,0,0,0,0,0,0,0,0,0],[950,0,0,0,0,0,0,0,0,0,0,0],[955,0,0,0,0,0,0,0,0,0,0,0],[960,0,0,0,0,0,0,0,0,0,0,0],[965,0,0,0,0,0,0,0,0,0,0,0],[970,0,0,0,0,0,0,0,0,0,0,0],[975,0,0,0,0,0,0,0,0,0,0,0],[980,0,0,0,0,0,0,0,0,0,0,0],[985,0,0,0,0,0,0,0,0,0,0,0],[990,0,0,0,0,0,0,0,0,0,0,0],[995,0,0,0,0,0,0,0,0,0,0,0],[1000,0,0,0,0,0,0,0,0,0,0,0],[1005,0,0,0,0,0,0,0,0,0,0,0],[1010,0,0,0,0,0,0,0,0,0,0,0],[1015,0,0,0,0,0,0,0,0,0,0,0],[1020,0,0,0,0,0,0,0,0,0,0,0],[1025,0,0,0,0,0,0,0,0,0,0,0],[1030,0,0,0,0,0,0,0,0,0,0,0],[1035,0,0,0,0,0,0,0,0,0,0,0],[1040,0,0,0,0,0,0,0,0,0,0,0],[1045,0,0,0,0,0,0,0,0,0,0,0],[1050,0,0,0,0,0,0,0,0,0,0,0],[1055,0,0,0,0,0,0,0,0,0,0,0],[1060,1040,0,0,0,0,0,0,0,0,0,0],[1065,1110,0,0,0,0,0,0,0,0,0,0],[1070,1180,0,0,0,0,0,0,0,0,0,0],[1075,1250,0,0,0,0,0,0,0,0,0,0],[1080,1320,0,0,0,0,0,0,0,0,0,0],[1085,1390,0,0,0,0,0,0,0,0,0,0],[1090,1460,0,0,0,0,0,0,0,0,0,0],[1095,1530,0,0,0,0,0,0,0,0,0,0],[1100,1600,0,0,0,0,0,0,0,0,0,0],[1105,1670,0,0,0,0,0,0,0,0,0,0],[1110,1740,0,0,0,0,0,0,0,0,0,0],[1115,1810,0,0,0,0,0,0,0,0,0,0],[1120,1880,0,0,0,0,0,0,0,0,0,0],[1125,1950,0,0,0,0,0,0,0,0,0,0],[1130,2020,0,0,0,0,0,0,0,0,0,0],[1135,2090,0,0,0,0,0,0,0,0,0,0],[1140,2160,0,0,0,0,0,0,0,0,0,0],[1145,2230,0,0,0,0,0,0,0,0,0,0],[1150,2300,0,0,0,0,0,0,0,0,0,0],[1155,2370,0,0,0,0,0,0,0,0,0,0],[1160,2440,0,0,0,0,0,0,0,0,0,0],[1165,2500,0,0,0,0,0,0,0,0,0,0],[1170,2570,0,0,0,0,0,0,0,0,0,0],[1175,2640,0,0,0,0,0,0,0,0,0,0],[1180,2710,0,0,0,0,0,0,0,0,0,0],[1185,2780,0,0,0,0,0,0,0,0,0,0],[1190,2850,0,0,0,0,0,0,0,0,0,0],[1195,2920,0,0,0,0,0,0,0,0,0,0],[1200,2990,0,0,0,0,0,0,0,0,0,0],[1205,3060,0,0,0,0,0,0,0,0,0,0],[1210,3130,0,0,0,0,0,0,0,0,0,0],[1215,3200,0,0,0,0,0,0,0,0,0,0],[1220,3270,0,0,0,0,0,0,0,0,0,0],[1225,3340,0,0,0,0,0,0,0,0,0,0],[1230,3410,0,0,0,0,0,0,0,0,0,0],[1235,3480,0,0,0,0,0,0,0,0,0,0],[1240,3550,0,0,0,0,0,0,0,0,0,0],[1245,3620,0,0,0,0,0,0,0,0,0,0],[1250,3700,0,0,0,0,0,0,0,0,0,0],[1255,3810,0,0,0,0,0,0,0,0,0,0],[1260,3910,0,0,0,0,0,0,0,0,0,0],[1265,4010,0,0,0,0,0,0,0,0,0,0],[1270,4120,0,0,0,0,0,0,0,0,0,0],[1275,4220,0,0,0,0,0,0,0,0,0,0],[1280,4320,0,0,0,0,0,0,0,0,0,0],[1285,4430,0,0,0,0,0,0,0,0,0,0],[1290,4530,0,0,0,0,0,0,0,0,0,0],[1295,4630,0,0,0,0,0,0,0,0,0,0],[1300,4740,0,0,0,0,0,0,0,0,0,0],[1305,4840,0,0,0,0,0,0,0,0,0,0],[1310,4940,0,0,0,0,0,0,0,0,0,0],[1315,5050,0,0,0,0,0,0,0,0,0,0],[1320,5150,0,0,0,0,0,0,0,0,0,0],[1325,5250,0,0,0,0,0,0,0,0,0,0],[1330,5360,0,0,0,0,0,0,0,0,0,0],[1335,5460,0,0,0,0,0,0,0,0,0,0],[1340,5560,1060,0,0,0,0,0,0,0,0,0],[1345,5670,1170,0,0,0,0,0,0,0,0,0],[1350,5770,1270,0,0,0,0,0,0,0,0,0],[1355,5870,1370,0,0,0,0,0,0,0,0,0],[1360,5980,1480,0,0,0,0,0,0,0,0,0],[1365,6080,1580,0,0,0,0,0,0,0,0,0],[1370,6180,1680,0,0,0,0,0,0,0,0,0],[1375,6290,1790,0,0,0,0,0,0,0,0,0],[1380,6390,1890,0,0,0,0,0,0,0,0,0],[1385,6490,1990,0,0,0,0,0,0,0,0,0],[1390,6600,2100,0,0,0,0,0,0,0,0,0],[1395,6700,2200,0,0,0,0,0,0,0,0,0],[1400,6800,2300,0,0,0,0,0,0,0,0,0],[1405,6910,2410,0,0,0,0,0,0,0,0,0],[1410,7010,2510,0,0,0,0,0,0,0,0,0],[1415,7110,2610,0,0,0,0,0,0,0,0,0],[1420,7210,2710,0,0,0,0,0,0,0,0,0],[1425,7320,2820,0,0,0,0,0,0,0,0,0],[1430,7420,2920,0,0,0,0,0,0,0,0,0],[1435,7520,3020,0,0,0,0,0,0,0,0,0],[1440,7630,3130,0,0,0,0,0,0,0,0,0],[1445,7730,3230,0,0,0,0,0,0,0,0,0],[1450,7830,3330,0,0,0,0,0,0,0,0,0],[1455,7940,3440,0,0,0,0,0,0,0,0,0],[1460,8040,3540,0,0,0,0,0,0,0,0,0],[1465,8140,3640,0,0,0,0,0,0,0,0,0],[1470,8250,3750,0,0,0,0,0,0,0,0,0],[1475,8350,3850,0,0,0,0,0,0,0,0,0],[1480,8450,3950,0,0,0,0,0,0,0,0,0],[1485,8560,4060,0,0,0,0,0,0,0,0,0],[1490,8660,4160,0,0,0,0,0,0,0,0,0],[1495,8760,4260,0,0,0,0,0,0,0,0,0],[1500,8920,4420,0,0,0,0,0,0,0,0,0],[1510,9120,4620,0,0,0,0,0,0,0,0,0],[1520,9330,4830,0,0,0,0,0,0,0,0,0],[1530,9540,5040,0,0,0,0,0,0,0,0,0],[1540,9740,5240,0,0,0,0,0,0,0,0,0],[1550,9950,5450,0,0,0,0,0,0,0,0,0],[1560,10160,5660,0,0,0,0,0,0,0,0,0],[1570,10360,5860,0,0,0,0,0,0,0,0,0],[1580,10570,6070,0,0,0,0,0,0,0,0,0],[1590,10780,6280,0,0,0,0,0,0,0,0,0],[1600,10980,6480,0,0,0,0,0,0,0,0,0],[1610,11190,6690,0,0,0,0,0,0,0,0,0],[1620,11400,6900,0,0,0,0,0,0,0,0,0],[1630,11600,7100,0,0,0,0,0,0,0,0,0],[1640,11810,7310,0,0,0,0,0,0,0,0,0],[1650,12020,7520,0,0,0,0,0,0,0,0,0],[1660,12220,7720,0,0,0,0,0,0,0,0,0],[1670,12430,7930,0,0,0,0,0,0,0,0,0],[1680,12640,8140,0,0,0,0,0,0,0,0,0],[1690,12840,8340,0,0,0,0,0,0,0,0,0],[1700,13050,8550,0,0,0,0,0,0,0,0,0],[1710,13260,8760,0,0,0,0,0,0,0,0,0],[1720,13460,8960,1040,0,0,0,0,0,0,0,0],[1730,13670,9170,1240,0,0,0,0,0,0,0,0],[1740,13880,9380,1440,0,0,0,0,0,0,0,0],[1750,14080,9580,1640,0,0,0,0,0,0,0,0],[1760,14290,9790,1830,0,0,0,0,0,0,0,0],[1770,14500,10000,2030,0,0,0,0,0,0,0,0],[1780,14700,10200,2230,0,0,0,0,0,0,0,0],[1790,14910,10410,2430,0,0,0,0,0,0,0,0],[1800,15110,10610,2630,0,0,0,0,0,0,0,0],[1810,15320,10820,2830,0,0,0,0,0,0,0,0],[1820,15530,11030,3020,0,0,0,0,0,0,0,0],[1830,15730,11230,3220,0,0,0,0,0,0,0,0],[1840,15940,11440,3420,0,0,0,0,0,0,0,0],[1850,16150,11650,3620,0,0,0,0,0,0,0,0],[1860,16350,11850,3820,0,0,0,0,0,0,0,0],[1870,16560,12060,4020,0,0,0,0,0,0,0,0],[1880,16770,12270,4220,0,0,0,0,0,0,0,0],[1890,16970,12470,4410,1040,0,0,0,0,0,0,0],[1900,17180,12680,4610,1240,0,0,0,0,0,0,0],[1910,17390,12890,4810,1440,0,0,0,0,0,0,0],[1920,17590,13090,5010,1630,0,0,0,0,0,0,0],[1930,17800,13300,5210,1830,0,0,0,0,0,0,0],[1940,18010,13510,5410,2030,0,0,0,0,0,0,0],[1950,18210,13710,5600,2230,0,0,0,0,0,0,0],[1960,18420,13920,5800,2430,0,0,0,0,0,0,0],[1970,18630,14130,6000,2630,0,0,0,0,0,0,0],[1980,18880,14330,6200,2820,0,0,0,0,0,0,0],[1990,19200,14540,6400,3020,0,0,0,0,0,0,0],[2000,19520,14750,6600,3220,0,0,0,0,0,0,0],[2010,19850,14950,6800,3420,0,0,0,0,0,0,0],[2020,20170,15160,6990,3620,0,0,0,0,0,0,0],[2030,20490,15370,7190,3820,0,0,0,0,0,0,0],[2040,20810,15570,7390,4020,0,0,0,0,0,0,0],[2050,21130,15780,7590,4210,0,0,0,0,0,0,0],[2060,21450,15990,7790,4410,1040,0,0,0,0,0,0],[2070,21770,16190,7990,4610,1240,0,0,0,0,0,0],[2080,22090,16400,8180,4810,1430,0,0,0,0,0,0],[2090,22420,16600,8380,5010,1630,0,0,0,0,0,0],[2100,22740,16810,8580,5210,1830,0,0,0,0,0,0],[2110,23060,17020,8780,5400,2030,0,0,0,0,0,0],[2120,23380,17220,8980,5600,2230,0,0,0,0,0,0],[2130,23700,17430,9180,5800,2430,0,0,0,0,0,0],[2140,24020,17640,9380,6000,2630,0,0,0,0,0,0],[2150,24340,17840,9570,6200,2820,0,0,0,0,0,0],[2160,24660,18050,9770,6400,3020,0,0,0,0,0,0],[2170,24990,18260,9970,6600,3220,0,0,0,0,0,0],[2180,25310,18460,10170,6790,3420,0,0,0,0,0,0],[2190,25630,18670,10370,6990,3620,0,0,0,0,0,0],[2200,25950,18950,10570,7190,3820,0,0,0,0,0,0],[2210,26270,19270,10760,7390,4010,0,0,0,0,0,0],[2220,26590,19590,10960,7590,4210,0,0,0,0,0,0],[2230,26910,19910,11160,7790,4410,1040,0,0,0,0,0],[2240,27240,20240,11360,7980,4610,1230,0,0,0,0,0],[2250,27560,20560,11560,8180,4810,1430,0,0,0,0,0],[2260,27880,20880,11760,8380,5010,1630,0,0,0,0,0],[2270,28200,21200,11960,8580,5210,1830,0,0,0,0,0],[2280,28520,21520,12150,8780,5400,2030,0,0,0,0,0],[2290,28840,21840,12350,8980,5600,2230,0,0,0,0,0],[2300,29160,22160,12550,9180,5800,2430,0,0,0,0,0],[2310,29480,22480,12750,9370,6000,2620,0,0,0,0,0],[2320,29810,22810,12950,9570,6200,2820,0,0,0,0,0],[2330,30130,23130,13150,9770,6400,3020,0,0,0,0,0],[2340,30450,23450,13340,9970,6590,3220,0,0,0,0,0],[2350,30770,23770,13540,10170,6790,3420,0,0,0,0,0],[2360,31090,24090,13740,10370,6990,3620,0,0,0,0,0],[2370,31410,24410,13940,10560,7190,3810,0,0,0,0,0],[2380,31730,24730,14140,10760,7390,4010,0,0,0,0,0],[2390,32050,25050,14340,10960,7590,4210,0,0,0,0,0],[2400,32380,25380,14530,11160,7780,4410,1030,0,0,0,0],[2410,32700,25700,14730,11360,7980,4610,1230,0,0,0,0],[2420,33020,26020,14930,11560,8180,4810,1430,0,0,0,0],[2430,33340,26340,15130,11760,8380,5010,1630,0,0,0,0],[2440,33660,26660,15330,11950,8580,5200,1830,0,0,0,0],[2450,33980,26980,15530,12150,8780,5400,2030,0,0,0,0],[2460,34300,27300,15730,12350,8980,5600,2230,0,0,0,0],[2470,34630,27630,15920,12550,9170,5800,2420,0,0,0,0],[2480,34950,27950,16120,12750,9370,6000,2620,0,0,0,0],[2490,35270,28270,16320,12950,9570,6200,2820,0,0,0,0],[2500,35600,28600,16530,13150,9780,6400,3030,0,0,0,0],[2510,35940,28940,16740,13360,9990,6610,3240,0,0,0,0],[2520,36280,29280,16950,13580,10200,6830,3450,0,0,0,0],[2530,36630,29630,17160,13790,10410,7040,3660,0,0,0,0],[2540,36970,29970,17370,14000,10620,7250,3870,0,0,0,0],[2550,37310,30310,17590,14210,10840,7460,4090,0,0,0,0],[2560,37650,30650,17800,14420,11050,7670,4300,0,0,0,0],[2570,38000,31000,18010,14630,11260,7880,4510,1130,0,0,0],[2580,38340,31340,18220,14850,11470,8100,4720,1350,0,0,0],[2590,38830,31680,18430,15060,11680,8310,4930,1560,0,0,0],[2600,39690,32020,18650,15270,11900,8520,5150,1770,0,0,0],[2610,40540,32360,18920,15480,12110,8730,5360,1980,0,0,0],[2620,41400,32710,19250,15690,12320,8940,5570,2190,0,0,0],[2630,42260,33050,19580,15910,12530,9160,5780,2410,0,0,0],[2640,43110,33390,19910,16120,12740,9370,5990,2620,0,0,0],[2650,43970,33730,20240,16330,12960,9580,6210,2830,0,0,0],[2660,44820,34080,20570,16540,13170,9790,6420,3040,0,0,0],[2670,45680,34420,20900,16750,13380,10000,6630,3250,0,0,0],[2680,46540,34760,21230,16970,13590,10220,6840,3470,0,0,0],[2690,47390,35100,21560,17180,13800,10430,7050,3680,0,0,0],[2700,48250,35450,21890,17390,14020,10640,7270,3890,0,0,0],[2710,49100,35790,22220,17600,14230,10850,7480,4100,0,0,0],[2720,49960,36130,22550,17810,14440,11060,7690,4310,0,0,0],[2730,50810,36470,22880,18030,14650,11280,7900,4530,1150,0,0],[2740,51670,36810,23210,18240,14860,11490,8110,4740,1360,0,0],[2750,52530,37160,23540,18450,15070,11700,8320,4950,1570,0,0],[2760,53380,37500,23870,18660,15290,11910,8540,5160,1790,0,0],[2770,54240,37840,24200,18950,15500,12120,8750,5370,2000,0,0],[2780,55090,38180,24520,19270,15710,12340,8960,5590,2210,0,0],[2790,55950,38530,24850,19600,15920,12550,9170,5800,2420,0,0],[2800,56800,39300,25180,19930,16130,12760,9380,6010,2630,0,0],[2810,57660,40160,25510,20260,16350,12970,9600,6220,2850,0,0],[2820,58520,41020,25840,20590,16560,13180,9810,6430,3060,0,0],[2830,59370,41870,26170,20920,16770,13400,10020,6650,3270,0,0],[2840,60230,42730,26500,21250,16980,13610,10230,6860,3480,0,0],[2850,61080,43580,26830,21580,17190,13820,10440,7070,3690,0,0],[2860,61940,44440,27160,21910,17410,14030,10660,7280,3910,0,0],[2870,62790,45290,27490,22240,17620,14240,10870,7490,4120,0,0],[2880,63650,46150,27820,22570,17830,14460,11080,7710,4330,0,0],[2890,64510,47010,28150,22900,18040,14670,11290,7920,4540,1170,0],[2900,65360,47860,28480,23230,18250,14880,11500,8130,4750,1380,0],[2910,66220,48720,28810,23560,18470,15090,11720,8340,4970,1590,0],[2920,67070,49570,29140,23890,18680,15300,11930,8550,5180,1800,0],[2930,67930,50430,29470,24220,18970,15510,12140,8760,5390,2010,0],[2940,68780,51280,29800,24550,19300,15730,12350,8980,5600,2230,0],[2950,69640,52140,30130,24880,19630,15940,12560,9190,5810,2440,0],[2960,70500,53000,30460,25210,19960,16150,12780,9400,6030,2650,0],[2970,71350,53850,30790,25540,20290,16360,12990,9610,6240,2860,0],[2980,72210,54710,31120,25870,20620,16570,13200,9820,6450,3070,0],[2990,73060,55560,31450,26200,20950,16790,13410,10040,6660,3290,0],[3000,74350,56850,31940,26690,21440,17100,13730,10350,6980,3600,0],[3020,76060,58560,32600,27350,22100,17530,14150,10780,7400,4030,0],[3040,77770,60270,33260,28010,22760,17950,14580,11200,7830,4450,1080],[3060,79480,61980,33920,28670,23420,18380,15000,11630,8250,4880,1500],[3080,81190,63690,34580,29330,24080,18830,15430,12050,8680,5300,1930],[3100,82900,65400,35240,29990,24740,19490,15850,12470,9100,5720,2350],[3120,84620,67120,35900,30650,25400,20150,16270,12900,9520,6150,2770],[3140,86330,68830,36560,31310,26060,20810,16700,13320,9950,6570,3200],[3160,88040,70540,37220,31970,26720,21470,17120,13750,10370,7000,3620],[3180,89750,72250,37880,32630,27380,22130,17540,14170,10790,7420,4040],[3200,91460,73960,38540,33290,28040,22790,17970,14590,11220,7840,4470],[3220,93170,75670,40120,33950,28700,23450,18390,15020,11640,8270,4890],[3240,95430,77380,41770,34610,29360,24110,18860,15440,12070,8690,5320],[3260,97880,79100,43420,35270,30020,24770,19520,15870,12490,9120,5740],[3280,100320,80810,45070,35920,30670,25420,20170,16290,12910,9540,6160],[3300,102770,82520,46720,36580,31330,26080,20830,16710,13340,9960,6590],[3320,105210,84230,48370,37240,31990,26740,21490,17140,13760,10390,7010],[3340,107660,85940,49940,37870,32620,27370,22120,17540,14170,10790,7420],[3360,110100,87650,51510,38500,33250,28000,22750,17950,14570,11200,7820],[3380,112550,89370,53070,39950,33880,28630,23380,18350,14970,11600,8220],[3400,114990,91080,54640,41510,34500,29250,24000,18750,15370,12000,8620],[3420,117440,92790,56200,43080,35130,29880,24630,19380,15780,12400,9030],[3440,119880,94880,57770,44640,35750,30500,25250,20000,16180,12800,9430],[3460,122330,97330,59330,46210,36380,31130,25880,20630,16580,13210,9830],[3480,124770,99770,60900,47770,37010,31760,26510,21260,16980,13610,10230],[3500,127220,102220,62460,49340,37630,32380,27130,21880,17390,14010,10640],[3520,129660,104660,64030,50900,38260,33010,27760,22510,17790,14410,11040],[3540,132110,107110,65590,52460,39340,33630,28380,23130,18190,14820,11440],[3560,134550,109550,67150,54030,40900,34260,29010,23760,18590,15220,11840],[3580,137000,112000,68720,55590,42470,34880,29630,24380,19130,15620,12250],[3600,139440,114440,70280,57160,44030,35510,30260,25010,19760,16020,12650],[3620,141890,116890,71850,58720,45600,36140,30890,25640,20390,16420,13050],[3640,144330,119330,73410,60290,47160,36760,31510,26260,21010,16830,13450],[3660,146780,121780,74980,61850,48730,37390,32140,26890,21640,17230,13850],[3680,149220,124220,76540,63420,50290,38010,32760,27510,22260,17630,14260],[3700,151670,126670,78110,64980,51860,38730,33390,28140,22890,18030,14660],[3720,154110,129110,79670,66550,53420,40300,34020,28770,23520,18440,15060],[3740,156560,131560,81230,68110,54980,41860,34640,29390,24140,18890,15460],[3760,163920,136090,84260,71130,58010,44880,35850,30600,25350,20100,16240],[3780,166590,138740,85970,72850,59720,46600,36540,31290,26040,20790,16680],[3800,169260,141400,87680,74560,61430,48310,37220,31970,26720,21470,17120],[3820,171930,144050,89390,76270,63140,50020,37900,32650,27400,22150,17560],[3840,174600,146710,91100,77980,64850,51730,38600,33340,28090,22840,18000],[3860,177270,149360,92820,79690,66570,53440,40320,34020,28770,23520,18440],[3880,179940,152020,94920,81400,68280,55150,42030,34710,29460,24210,18960],[3900,182610,154670,97370,83110,69990,56860,43740,35390,30140,24890,19640],[3920,185280,157330,99810,84830,71700,58580,45450,36080,30830,25580,20330],[3940,187950,159980,102260,86540,73410,60290,47160,36760,31510,26260,21010],[3960,190620,162640,104700,88250,75120,62000,48870,37450,32200,26950,21700],[3980,193290,165290,107150,89960,76840,63710,50590,38130,32880,27630,22380],[4000,195960,167950,109590,91670,78550,65420,52300,39170,33570,28320,23070],[4020,198630,170600,112040,93380,80260,67130,54010,40880,34250,29000,23750],[4040,201300,173260,114480,95730,81970,68840,55720,42590,34930,29680,24430],[4060,203970,175910,116930,98180,83680,70560,57430,44310,35620,30370,25120],[4080,206640,178570,119370,100620,85390,72270,59140,46020,36300,31050,25800],[4100,209310,181220,121820,103070,87100,73980,60850,47730,36990,31740,26490],[4120,211980,183880,124260,105510,88820,75690,62570,49440,37670,32420,27170],[4140,214650,186530,126710,107960,90530,77400,64280,51150,38360,33110,27860],[4160,217320,189190,129150,110400,92240,79110,65990,52860,39740,33790,28540],[4180,219990,191840,131600,112850,94100,80830,67700,54580,41450,34480,29230],[4200,222660,194500,134040,115290,96540,82540,69410,56290,43160,35160,29910],[4220,225330,197150,136490,117740,98990,84250,71120,58000,44870,35850,30600],[4240,228000,199810,138930,120180,101430,85960,72830,59710,46580,36530,31280],[4260,230670,202460,141380,122630,103880,87670,74550,61420,48300,37220,31970],[4280,233340,205120,143820,125070,106320,89380,76260,63130,50010,37900,32650],[4300,236010,207770,146270,127520,108770,91090,77970,64840,51720,38590,33330],[4320,238680,210430,148710,129960,111210,92810,79680,66560,53430,40310,34020],[4340,241350,213080,151160,132410,113660,94910,81390,68270,55140,42020,34700],[4360,244020,215740,153600,134850,116100,97350,83100,69980,56850,43730,35390],[4380,246690,218390,156050,137300,118550,99800,84820,71690,58570,45440,36070],[4400,249360,221050,158490,139740,120990,102240,86530,73400,60280,47150,36760],[4420,252030,223700,160940,142190,123440,104690,88240,75110,61990,48860,37440],[4440,254700,226360,163380,144630,125880,107130,89950,76820,63700,50570,38130],[4460,257370,229010,165830,147080,128330,109580,91660,78540,65410,52290,39160],[4480,260040,231670,168270,149520,130770,112020,93370,80250,67120,54000,40870],[4500,262840,234460,170850,152100,133350,114600,95850,82050,68930,55800,42680],[4520,265650,237250,173430,154680,135930,117180,98430,83860,70730,57610,44480],[4540,268450,240040,176010,157260,138510,119760,101010,85670,72540,59420,46290],[4560,271260,242830,178590,159840,141090,122340,103590,87470,74350,61220,48100],[4580,276560,248120,183670,164920,146170,127420,108670,89920,76150,63030,49900],[4600,279370,250910,186250,167500,148750,130000,111250,92500,77960,64830,51710],[4620,282170,253700,188830,170080,151330,132580,113830,95080,79760,66640,53510],[4640,284980,256490,191410,172660,153910,135160,116410,97660,81570,68450,55320],[4660,287780,259280,193990,175240,156490,137740,118990,100240,83380,70250,57130],[4680,290590,262070,196570,177820,159070,140320,121570,102820,85180,72060,58930],[4700,293390,264860,199150,180400,161650,142900,124150,105400,86990,73860,60740],[4720,296200,267650,201730,182980,164230,145480,126730,107980,89230,75670,62540],[4740,299000,270440,204310,185560,166810,148060,129310,110560,91810,77480,64350],[4760,301810,273230,206890,188140,169390,150640,131890,113140,94390,79280,66160],[4780,304610,276020,209470,190720,171970,153220,134470,115720,96970,81090,67960],[4800,307420,278810,212050,193300,174550,155800,137050,118300,99550,82890,69770],[4820,310220,281600,214630,195880,177130,158380,139630,120880,102130,84700,71570],[4840,313030,284390,217210,198460,179710,160960,142210,123460,104710,86510,73380],[4860,315830,287180,219790,201040,182290,163540,144790,126040,107290,88540,75190],[4880,318640,289970,222370,203620,184870,166120,147370,128620,109870,91120,76990],[4900,321440,292760,224950,206200,187450,168700,149950,131200,112450,93700,78800],[4920,324250,295550,227530,208780,190030,171280,152530,133780,115030,96280,80600],[4940,327050,298340,230110,211360,192610,173860,155110,136360,117610,98860,82410],[4960,329860,301130,232690,213940,195190,176440,157690,138940,120190,101440,84220],[4980,332660,303920,235270,216520,197770,179020,160270,141520,122770,104020,86020],[5000,335470,306710,237850,219100,200350,181600,162850,144100,125350,106600,87850],[5020,338270,309500,240430,221680,202930,184180,165430,146680,127930,109180,90430],[5040,341080,312290,243010,224260,205510,186760,168010,149260,130510,111760,93010],[5060,343880,315080,245590,226840,208090,189340,170590,151840,133090,114340,95590],[5080,346690,317870,248170,229420,210670,191920,173170,154420,135670,116920,98170],[5100,349490,320660,250750,232000,213250,194500,175750,157000,138250,119500,100750],[5120,352300,323450,253330,234580,215830,197080,178330,159580,140830,122080,103330],[5140,355100,326240,255910,237160,218410,199660,180910,162160,143410,124660,105910],[5160,357910,329030,258490,239740,220990,202240,183490,164740,145990,127240,108490],[5180,360710,331820,261070,242320,223570,204820,186070,167320,148570,129820,111070],[5200,363520,334610,263650,244900,226150,207400,188650,169900,151150,132400,113650],[5220,366320,337400,266230,247480,228730,209980,191230,172480,153730,134980,116230],[5240,369130,340190,268810,250060,231310,212560,193810,175060,156310,137560,118810],[5260,371930,342980,271390,252640,233890,215140,196390,177640,158890,140140,121390],[5280,374740,345770,273970,255220,236470,217720,198970,180220,161470,142720,123970],[5300,377540,348560,276550,257800,239050,220300,201550,182800,164050,145300,126550],[5320,380350,351350,279130,260380,241630,222880,204130,185380,166630,147880,129130],[5340,383150,354140,281710,262960,244210,225460,206710,187960,169210,150460,131710],[5360,385960,356930,284290,265540,246790,228040,209290,190540,171790,153040,134290],[5380,388760,359720,286870,268120,249370,230620,211870,193120,174370,155620,136870],[5400,391570,362510,289450,270700,251950,233200,214450,195700,176950,158200,139450],[5420,394370,365300,292030,273280,254530,235780,217030,198280,179530,160780,142030],[5440,397180,368090,294610,275860,257110,238360,219610,200860,182110,163360,144610],[5460,399980,370880,297190,278440,259690,240940,222190,203440,184690,165940,147190],[5480,402790,373670,299770,281020,262270,243520,224770,206020,187270,168520,149770],[5500,405590,376460,302350,283600,264850,246100,227350,208600,189850,171100,152350],[5520,408400,379250,304930,286180,267430,248680,229930,211180,192430,173680,154930],[5540,411200,382040,307510,288760,270010,251260,232510,213760,195010,176260,157510],[5560,414010,384830,310090,291340,272590,253840,235090,216340,197590,178840,160090],[5580,416810,387620,312670,293920,275170,256420,237670,218920,200170,181420,162670],[5600,419620,390410,315250,296500,277750,259000,240250,221500,202750,184000,165250],[5620,422420,393200,317830,299080,280330,261580,242830,224080,205330,186580,167830],[5640,425230,395990,320410,301660,282910,264160,245410,226660,207910,189160,170410],[5660,428030,398780,322990,304240,285490,266740,247990,229240,210490,191740,172990],[5680,430840,401570,325570,306820,288070,269320,250570,231820,213070,194320,175570],[5700,433640,404360,328150,309400,290650,271900,253150,234400,215650,196900,178150],[5720,436450,407150,330730,311980,293230,274480,255730,236980,218230,199480,180730],[5740,439250,409940,333310,314560,295810,277060,258310,239560,220810,202060,183310],[5760,442060,412730,335890,317140,298390,279640,260890,242140,223390,204640,185890],[5780,444860,415520,338470,319720,300970,282220,263470,244720,225970,207220,188470],[5800,447670,418310,341050,322300,303550,284800,266050,247300,228550,209800,191050],[5820,450470,421100,343630,324880,306130,287380,268630,249880,231130,212380,193630],[5840,470380,441000,372100,353350,334600,315850,297100,278350,259600,240850,222100],[5860,475720,446320,377240,358490,339740,320990,302240,283490,264740,245990,227240],[5880,478690,449140,379880,361130,342380,323630,304880,286130,267380,248630,229880],[5900,483220,451960,382520,363770,345020,326270,307520,288770,270020,251270,232520],[5920,487760,454780,385160,366410,347660,328910,310160,291410,272660,253910,235160],[5940,492300,457600,387800,369050,350300,331550,312800,294050,275300,256550,237800],[5960,496830,460420,390440,371690,352940,334190,315440,296690,277940,259190,240440],[5980,501370,463240,393080,374330,355580,336830,318080,299330,280580,261830,243080],[6000,505900,466060,395720,376970,358220,339470,320720,301970,283220,264470,245720],[6020,510440,468880,398360,379610,360860,342110,323360,304610,285860,267110,248360],[6040,514980,471700,401000,382250,363500,344750,326000,307250,288500,269750,251000],[6060,519510,474520,403640,384890,366140,347390,328640,309890,291140,272390,253640],[6080,524050,477340,406280,387530,368780,350030,331280,312530,293780,275030,256280],[6100,528580,481250,408920,390170,371420,352670,333920,315170,296420,277670,258920],[6120,533120,485760,411560,392810,374060,355310,336560,317810,299060,280310,261560],[6140,537660,490280,414200,395450,376700,357950,339200,320450,301700,282950,264200],[6160,542190,494790,416840,398090,379340,360590,341840,323090,304340,285590,266840],[6180,546730,499300,419480,400730,381980,363230,344480,325730,306980,288230,269480],[6200,551260,503810,422120,403370,384620,365870,347120,328370,309620,290870,272120],[6220,555800,508320,424760,406010,387260,368510,349760,331010,312260,293510,274760],[6240,560340,512840,427400,408650,389900,371150,352400,333650,314900,296150,277400],[6260,564870,517350,430040,411290,392540,373790,355040,336290,317540,298790,280040],[6280,569410,521860,432680,413930,395180,376430,357680,338930,320180,301430,282680],[6300,573940,526370,435320,416570,397820,379070,360320,341570,322820,304070,285320],[6320,578480,530880,437960,419210,400460,381710,362960,344210,325460,306710,287960],[6340,583020,535400,440600,421850,403100,384350,365600,346850,328100,309350,290600],[6360,587550,539910,443240,424490,405740,386990,368240,349490,330740,311990,293240],[6380,592090,544420,445880,427130,408380,389630,370880,352130,333380,314630,295880],[6400,596620,548930,448520,429770,411020,392270,373520,354770,336020,317270,298520],[6420,601160,553440,451160,432410,413660,394910,376160,357410,338660,319910,301160],[6440,605700,557960,453800,435050,416300,397550,378800,360050,341300,322550,303800],[6460,610230,562470,456440,437690,418940,400190,381440,362690,343940,325190,306440],[6480,614770,566980,459080,440330,421580,402830,384080,365330,346580,327830,309080],[6500,619300,571490,461720,442970,424220,405470,386720,367970,349220,330470,311720],[6520,623840,576000,464360,445610,426860,408110,389360,370610,351860,333110,314360],[6540,628380,580520,467000,448250,429500,410750,392000,373250,354500,335750,317000],[6560,632910,585030,469640,450890,432140,413390,394640,375890,357140,338390,319640],[6580,637450,589540,472280,453530,434780,416030,397280,378530,359780,341030,322280],[6600,641980,594050,474920,456170,437420,418670,399920,381170,362420,343670,324920],[6620,646520,598560,477560,458810,440060,421310,402560,383810,365060,346310,327560],[6640,651060,603080,481320,461450,442700,423950,405200,386450,367700,348950,330200],[6660,655590,607590,485540,464090,445340,426590,407840,389090,370340,351590,332840],[6680,660130,612100,489760,466730,447980,429230,410480,391730,372980,354230,335480],[6700,664660,616610,493990,469370,450620,431870,413120,394370,375620,356870,338120],[6720,669200,621120,498210,472010,453260,434510,415760,397010,378260,359510,340760],[6740,673740,625640,502440,474650,455900,437150,418400,399650,380900,362150,343400],[6760,678270,630150,506660,477290,458540,439790,421040,402290,383540,364790,346040],[6780,682810,634660,510880,480880,461180,442430,423680,404930,386180,367430,348680],[6800,687340,639170,515110,485110,463820,445070,426320,407570,388820,370070,351320],[6820,691880,643680,519330,489330,466460,447710,428960,410210,391460,372710,353960],[6840,696420,648200,523560,493560,469100,450350,431600,412850,394100,375350,356600],[6860,700950,652710,527780,497780,471740,452990,434240,415490,396740,377990,359240],[6880,705490,657220,532000,502000,474380,455630,436880,418130,399380,380630,361880],[6900,710020,661730,536230,506230,477020,458270,439520,420770,402020,383270,364520],[6920,714560,666240,540450,510450,480450,460910,442160,423410,404660,385910,367160],[6940,719100,670760,544680,514680,484680,463550,444800,426050,407300,388550,369800],[6960,723630,675270,548900,518900,488900,466190,447440,428690,409940,391190,372440],[6980,728170,679780,553120,523120,493120,468830,450080,431330,412580,393830,375080],[7000,732700,684290,557350,527350,497350,471470,452720,433970,415220,396470,377720],[7020,737240,688800,561570,531570,501570,474110,455360,436610,417860,399110,380360],[7040,741780,693320,565800,535800,505800,476750,458000,439250,420500,401750,383000],[7060,746310,697830,570020,540020,510020,480020,460640,441890,423140,404390,385640],[7080,750850,702340,574240,544240,514240,484240,463280,444530,425780,407030,388280],[7100,755380,706850,578470,548470,518470,488470,465920,447170,428420,409670,390920],[7120,759920,711360,582690,552690,522690,492690,468560,449810,431060,412310,393560],[7140,764460,715880,586920,556920,526920,496920,471200,452450,433700,414950,396200],[7160,768990,720390,591140,561140,531140,501140,473840,455090,436340,417590,398840],[7180,773530,724900,595360,565360,535360,505360,476480,457730,438980,420230,401480],[7200,778060,729410,599590,569590,539590,509590,479590,460370,441620,422870,404120],[7220,782600,733920,603810,573810,543810,513810,483810,463010,444260,425510,406760],[7240,787140,738440,608040,578040,548040,518040,488040,465650,446900,428150,409400],[7260,791670,742950,612260,582260,552260,522260,492260,468290,449540,430790,412040],[7280,796210,747460,616480,586480,556480,526480,496480,470930,452180,433430,414680],[7300,800740,751970,620710,590710,560710,530710,500710,473570,454820,436070,417320],[7320,805280,756480,624930,594930,564930,534930,504930,476210,457460,438710,419960],[7340,809820,761000,629160,599160,569160,539160,509160,479160,460100,441350,422600],[7360,814350,765510,633380,603380,573380,543380,513380,483380,462740,443990,425240],[7380,818890,770020,637600,607600,577600,547600,517600,487600,465380,446630,427880],[7400,823420,774530,641830,611830,581830,551830,521830,491830,468020,449270,430520],[7420,827960,779040,646050,616050,586050,556050,526050,496050,470660,451910,433160],[7440,832500,783560,650280,620280,590280,560280,530280,500280,473300,454550,435800],[7460,837030,788070,654500,624500,594500,564500,534500,504500,475940,457190,438440],[7480,841570,792580,658720,628720,598720,568720,538720,508720,478720,459830,441080],[7500,846100,797090,662950,632950,602950,572950,542950,512950,482950,462470,443720],[7520,850640,801600,667170,637170,607170,577170,547170,517170,487170,465110,446360],[7540,855180,806120,671400,641400,611400,581400,551400,521400,491400,467750,449000],[7560,859710,810630,675620,645620,615620,585620,555620,525620,495620,470390,451640],[7580,864250,815140,679840,649840,619840,589840,559840,529840,499840,473030,454280],[7600,868780,819650,684070,654070,624070,594070,564070,534070,504070,475670,456920],[7620,873320,824160,688290,658290,628290,598290,568290,538290,508290,478310,459560],[7640,877860,828680,692520,662520,632520,602520,572520,542520,512520,482520,462200],[7660,882390,833190,696740,666740,636740,606740,576740,546740,516740,486740,464840],[7680,886930,837700,700960,670960,640960,610960,580960,550960,520960,490960,467480],[7700,891460,842210,705190,675190,645190,615190,585190,555190,525190,495190,470120],[7720,896000,846720,709410,679410,649410,619410,589410,559410,529410,499410,472760],[7740,900540,851240,713640,683640,653640,623640,593640,563640,533640,503640,475400],[7760,905070,855750,717860,687860,657860,627860,597860,567860,537860,507860,478040],[7780,909610,860260,722080,692080,662080,632080,602080,572080,542080,512080,482080],[7800,914140,864770,726310,696310,666310,636310,606310,576310,546310,516310,486310],[7820,918680,869280,730530,700530,670530,640530,610530,580530,550530,520530,490530],[7840,923220,873800,734760,704760,674760,644760,614760,584760,554760,524760,494760],[7860,927750,878310,738980,708980,678980,648980,618980,588980,558980,528980,498980],[7880,932290,882820,743200,713200,683200,653200,623200,593200,563200,533200,503200],[7900,936820,887330,747430,717430,687430,657430,627430,597430,567430,537430,507430],[7920,941360,891840,751650,721650,691650,661650,631650,601650,571650,541650,511650],[7940,945900,896360,755880,725880,695880,665880,635880,605880,575880,545880,515880],[7960,950430,900870,760100,730100,700100,670100,640100,610100,580100,550100,520100],[7980,954970,905380,764320,734320,704320,674320,644320,614320,584320,554320,524320],[8000,959500,909890,768550,738550,708550,678550,648550,618550,588550,558550,528550],[8020,964040,914400,772770,742770,712770,682770,652770,622770,592770,562770,532770],[8040,968580,918920,777000,747000,717000,687000,657000,627000,597000,567000,537000],[8060,973110,923430,781220,751220,721220,691220,661220,631220,601220,571220,541220],[8080,977650,927940,785440,755440,725440,695440,665440,635440,605440,575440,545440],[8100,982180,932450,789670,759670,729670,699670,669670,639670,609670,579670,549670],[8120,986720,936960,793890,763890,733890,703890,673890,643890,613890,583890,553890],[8140,991260,941480,798120,768120,738120,708120,678120,648120,618120,588120,558120],[8160,995790,945990,802340,772340,742340,712340,682340,652340,622340,592340,562340],[8180,1000330,950500,806560,776560,746560,716560,686560,656560,626560,596560,566560],[8200,1004860,955010,810790,780790,750790,720790,690790,660790,630790,600790,570790],[8220,1009400,959520,815010,785010,755010,725010,695010,665010,635010,605010,575010],[8240,1013940,964040,819240,789240,759240,729240,699240,669240,639240,609240,579240],[8260,1018470,968550,823460,793460,763460,733460,703460,673460,643460,613460,583460],[8280,1023010,973060,827680,797680,767680,737680,707680,677680,647680,617680,587680],[8300,1027540,977570,831910,801910,771910,741910,711910,681910,651910,621910,591910],[8320,1032080,982080,836130,806130,776130,746130,716130,686130,656130,626130,596130],[8340,1036740,986720,840480,810480,780480,750480,720480,690480,660480,630480,600480],[8360,1041420,991370,844840,814840,784840,754840,724840,694840,664840,634840,604840],[8380,1046100,996030,849210,819210,789210,759210,729210,699210,669210,639210,609210],[8400,1050780,1000680,853580,823580,793580,763580,733580,703580,673580,643580,613580],[8420,1055460,1005340,857950,827950,797950,767950,737950,707950,677950,647950,617950],[8440,1060140,1010000,862320,832320,802320,772320,742320,712320,682320,652320,622320],[8460,1064820,1014650,866680,836680,806680,776680,746680,716680,686680,656680,626680],[8480,1069500,1019310,871050,841050,811050,781050,751050,721050,691050,661050,631050],[8500,1074180,1023960,875420,845420,815420,785420,755420,725420,695420,665420,635420],[8520,1078860,1028620,879790,849790,819790,789790,759790,729790,699790,669790,639790],[8540,1083540,1033280,884160,854160,824160,794160,764160,734160,704160,674160,644160],[8560,1088220,1037930,888520,858520,828520,798520,768520,738520,708520,678520,648520],[8580,1092900,1042590,892890,862890,832890,802890,772890,742890,712890,682890,652890],[8600,1097580,1047240,897260,867260,837260,807260,777260,747260,717260,687260,657260],[8620,1102260,1051900,901630,871630,841630,811630,781630,751630,721630,691630,661630],[8640,1106940,1056560,906000,876000,846000,816000,786000,756000,726000,696000,666000],[8660,1111620,1061210,910360,880360,850360,820360,790360,760360,730360,700360,670360],[8680,1116300,1065870,914730,884730,854730,824730,794730,764730,734730,704730,674730],[8700,1120980,1070520,919100,889100,859100,829100,799100,769100,739100,709100,679100],[8720,1125660,1075180,923470,893470,863470,833470,803470,773470,743470,713470,683470],[8740,1130340,1079840,927840,897840,867840,837840,807840,777840,747840,717840,687840],[8760,1135020,1084490,932200,902200,872200,842200,812200,782200,752200,722200,692200],[8780,1139700,1089150,936570,906570,876570,846570,816570,786570,756570,726570,696570],[8800,1144380,1093800,940940,910940,880940,850940,820940,790940,760940,730940,700940],[8820,1149060,1098460,945310,915310,885310,855310,825310,795310,765310,735310,705310],[8840,1153740,1103120,949680,919680,889680,859680,829680,799680,769680,739680,709680],[8860,1158420,1107770,954040,924040,894040,864040,834040,804040,774040,744040,714040],[8880,1163100,1112430,958410,928410,898410,868410,838410,808410,778410,748410,718410],[8900,1167780,1117080,962780,932780,902780,872780,842780,812780,782780,752780,722780],[8920,1172460,1121740,967150,937150,907150,877150,847150,817150,787150,757150,727150],[8940,1177140,1126400,971520,941520,911520,881520,851520,821520,791520,761520,731520],[8960,1181820,1131050,975880,945880,915880,885880,855880,825880,795880,765880,735880],[8980,1186500,1135710,980250,950250,920250,890250,860250,830250,800250,770250,740250],[9000,1191180,1140360,984620,954620,924620,894620,864620,834620,804620,774620,744620],[9020,1195860,1145020,988990,958990,928990,898990,868990,838990,808990,778990,748990],[9040,1200540,1149680,993360,963360,933360,903360,873360,843360,813360,783360,753360],[9060,1205220,1154330,997720,967720,937720,907720,877720,847720,817720,787720,757720],[9080,1209900,1158990,1002090,972090,942090,912090,882090,852090,822090,792090,762090],[9100,1214580,1163640,1006460,976460,946460,916460,886460,856460,826460,796460,766460],[9120,1219260,1168300,1010830,980830,950830,920830,890830,860830,830830,800830,770830],[9140,1223940,1172960,1015200,985200,955200,925200,895200,865200,835200,805200,775200],[9160,1228620,1177610,1019560,989560,959560,929560,899560,869560,839560,809560,779560],[9180,1233300,1182270,1023930,993930,963930,933930,903930,873930,843930,813930,783930],[9200,1237980,1186920,1028300,998300,968300,938300,908300,878300,848300,818300,788300],[9220,1244640,1191580,1032670,1002670,972670,942670,912670,882670,852670,822670,792670],[9240,1251470,1196240,1037040,1007040,977040,947040,917040,887040,857040,827040,797040],[9260,1258290,1200890,1041400,1011400,981400,951400,921400,891400,861400,831400,801400],[9280,1265120,1205550,1045770,1015770,985770,955770,925770,895770,865770,835770,805770],[9300,1271940,1210200,1050140,1020140,990140,960140,930140,900140,870140,840140,810140],[9320,1278770,1214860,1054510,1024510,994510,964510,934510,904510,874510,844510,814510],[9340,1285590,1219520,1058880,1028880,998880,968880,938880,908880,878880,848880,818880],[9360,1292420,1224170,1063240,1033240,1003240,973240,943240,913240,883240,853240,823240],[9380,1299240,1228830,1067610,1037610,1007610,977610,947610,917610,887610,857610,827610],[9400,1306070,1233480,1071980,1041980,1011980,981980,951980,921980,891980,861980,831980],[9420,1312890,1238140,1076350,1046350,1016350,986350,956350,926350,896350,866350,836350],[9440,1319720,1244840,1080720,1050720,1020720,990720,960720,930720,900720,870720,840720],[9460,1326540,1251630,1085080,1055080,1025080,995080,965080,935080,905080,875080,845080],[9480,1333370,1258420,1089450,1059450,1029450,999450,969450,939450,909450,879450,849450],[9500,1340190,1265210,1093820,1063820,1033820,1003820,973820,943820,913820,883820,853820],[9520,1347020,1272000,1098190,1068190,1038190,1008190,978190,948190,918190,888190,858190],[9540,1353840,1278790,1102560,1072560,1042560,1012560,982560,952560,922560,892560,862560],[9560,1360670,1285580,1106920,1076920,1046920,1016920,986920,956920,926920,896920,866920],[9580,1367490,1292370,1111290,1081290,1051290,1021290,991290,961290,931290,901290,871290],[9600,1374320,1299160,1115660,1085660,1055660,1025660,995660,965660,935660,905660,875660],[9620,1381140,1305950,1120030,1090030,1060030,1030030,1000030,970030,940030,910030,880030],[9640,1387970,1312740,1124400,1094400,1064400,1034400,1004400,974400,944400,914400,884400],[9660,1394790,1319530,1128760,1098760,1068760,1038760,1008760,978760,948760,918760,888760],[9680,1401620,1326320,1133130,1103130,1073130,1043130,1013130,983130,953130,923130,893130],[9700,1408440,1333110,1137500,1107500,1077500,1047500,1017500,987500,957500,927500,897500],[9720,1415270,1339900,1141870,1111870,1081870,1051870,1021870,991870,961870,931870,901870],[9740,1422090,1346690,1146240,1116240,1086240,1056240,1026240,996240,966240,936240,906240],[9760,1428920,1353480,1150600,1120600,1090600,1060600,1030600,1000600,970600,940600,910600],[9780,1435740,1360270,1154970,1124970,1094970,1064970,1034970,1004970,974970,944970,914970],[9800,1442570,1367060,1159340,1129340,1099340,1069340,1039340,1009340,979340,949340,919340],[9820,1449390,1373850,1163710,1133710,1103710,1073710,1043710,1013710,983710,953710,923710],[9840,1456220,1380640,1168080,1138080,1108080,1078080,1048080,1018080,988080,958080,928080],[9860,1463040,1387430,1172440,1142440,1112440,1082440,1052440,1022440,992440,962440,932440],[9880,1469870,1394220,1176810,1146810,1116810,1086810,1056810,1026810,996810,966810,936810],[9900,1476690,1401010,1181180,1151180,1121180,1091180,1061180,1031180,1001180,971180,941180],[9920,1483520,1407800,1185550,1155550,1125550,1095550,1065550,1035550,1005550,975550,945550],[9940,1490340,1414590,1189920,1159920,1129920,1099920,1069920,1039920,1009920,979920,949920],[9960,1497170,1421380,1194280,1164280,1134280,1104280,1074280,1044280,1014280,984280,954280],[9980,1503990,1428170,1198650,1168650,1138650,1108650,1078650,1048650,1018650,988650,958650]],"row10000":[1507400,1431570,1200840,1170840,1140840,1110840,1080840,1050840,1020840,990840,960840]};
+  var RATES = {
+    year: 2027,
+    pensionRate: 500,        // 1만분의 500
+    pensionBaseMin: 410000,
+    pensionBaseMax: 6590000,
+    healthRate: 719,         // 1만분의 719 = 7.19% (근로자는 절반)
+    ltcRate: 9994,           // 100만분의 9994 = 0.9994%
+    employmentRate: 10,      // 1천분의 10 = 1.0%
+    child1: 20830, child2: 45830, childExtra: 33330
+  };
+  function floor10(x) { return Math.floor(x / 10) * 10; }
+
+  // 월급여액(천원) → 표의 해당 행 세액. fc = 1~11
+  function tableTax(monthK, fc) {
+    var rows = TABLE.rows;
+    if (monthK < rows[0][0]) return 0;
+    var lo = 0, hi = rows.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (rows[mid][0] <= monthK) lo = mid; else hi = mid - 1;
+    }
+    return rows[lo][fc];
+  }
+
+  // 공제대상가족 1~11명의 간이세액(자녀공제 전)
+  function baseTax(taxable, fc) {
+    if (taxable < 10000000) return tableTax(Math.floor(taxable / 1000), fc);
+    var b = TABLE.row10000[fc - 1];
+    if (taxable === 10000000) return b;
+    var t;
+    if (taxable <= 14000000) t = b + (taxable - 10000000) * 98 * 35 / 10000 + 25000;
+    else if (taxable <= 28000000) t = b + 1397000 + (taxable - 14000000) * 98 * 38 / 10000;
+    else if (taxable <= 30000000) t = b + 6610600 + (taxable - 28000000) * 98 * 40 / 10000;
+    else if (taxable <= 45000000) t = b + 7394600 + (taxable - 30000000) * 40 / 100;
+    else if (taxable <= 87000000) t = b + 13394600 + (taxable - 45000000) * 42 / 100;
+    else t = b + 31034600 + (taxable - 87000000) * 45 / 100;
+    return floor10(t);
+  }
+
+  // 별표 2 제4호: 11명 초과
+  function familyTax(taxable, fc) {
+    if (fc <= 11) return baseTax(taxable, fc);
+    var t11 = baseTax(taxable, 11), t10 = baseTax(taxable, 10);
+    return Math.max(0, t11 - (t10 - t11) * (fc - 11));
+  }
+
+  // 별표 2 제3호
+  function childCredit(n) {
+    if (n <= 0) return 0;
+    if (n === 1) return RATES.child1;
+    if (n === 2) return RATES.child2;
+    return RATES.child2 + (n - 2) * RATES.childExtra;
+  }
+
+  function toInt(v, min) {
+    var n = Math.floor(Number(v) || 0);
+    return n < min ? min : n;
+  }
+
+  function calc(o) {
+    var annual = toInt(o.annual, 0);
+    if (annual <= 0) return null;
+    var months = o.severanceIncluded ? 13 : 12;
+    var gross = Math.floor(annual / months);
+    var nonTax = Math.min(toInt(o.nonTax, 0), gross);
+    var taxable = gross - nonTax;
+    var family = toInt(o.family, 1);
+    var children = Math.min(toInt(o.children, 0), family - 1);
+
+    var pensionBase = 0, pension = 0;
+    if (taxable > 0) {
+      pensionBase = Math.min(RATES.pensionBaseMax, Math.max(RATES.pensionBaseMin, Math.floor(taxable / 1000) * 1000));
+      pension = floor10(pensionBase * RATES.pensionRate / 10000);
+    }
+    var healthTotal = floor10(taxable * RATES.healthRate / 10000);
+    var health = floor10(healthTotal / 2);
+    var ltcTotal = floor10(healthTotal * RATES.ltcRate / (RATES.healthRate * 100));
+    var ltc = floor10(ltcTotal / 2);
+    var employment = floor10(taxable * RATES.employmentRate / 1000);
+
+    var taxBefore = familyTax(taxable, family);
+    var credit = Math.min(childCredit(children), taxBefore);
+    var incomeTax = floor10(taxBefore - credit);
+    var localTax = floor10(incomeTax / 10);
+
+    var insurance = pension + health + ltc + employment;
+    var taxes = incomeTax + localTax;
+    var deduction = insurance + taxes;
+    var net = gross - deduction;
+    return {
+      annual: annual, months: months, gross: gross, nonTax: nonTax, taxable: taxable,
+      family: family, children: children,
+      pensionBase: pensionBase, pension: pension,
+      healthTotal: healthTotal, health: health, ltcTotal: ltcTotal, ltc: ltc, employment: employment,
+      taxBefore: taxBefore, childCredit: credit, incomeTax: incomeTax, localTax: localTax,
+      insurance: insurance, taxes: taxes, deduction: deduction, net: net,
+      netYear: net * 12, ratio: gross > 0 ? net / gross : 0
+    };
+  }
+
+  root.SalaryCalc2027 = { RATES: RATES, calc: calc, familyTax: familyTax, baseTax: baseTax, childCredit: childCredit, tableRows: function () { return TABLE.rows.length; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var E = window.SalaryCalc2027;
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { family: 1, children: 0, sev: false };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function digits(s) { return String(s).replace(/[^0-9]/g, ''); }
+  // 끝에 붙은 소수점 아래(.00, .7)는 버린다 — 엑셀에서 복사한 50000000.00을 50억으로 읽지 않게
+  //   점이 두 개 이상이면(50.000.000) 천 단위 구분으로 보고 모두 지운다
+  function intPart(s) {
+    var t = String(s);
+    if ((t.match(/\./g) || []).length >= 2) return t.replace(/\./g, '');
+    return t.replace(/\.\d*$/, '');
+  }
+  var MAX_DIGITS = 11;  // 999억원까지
+  function readMoney(el) { var d = digits(intPart(el.value)).slice(0, MAX_DIGITS); return d ? parseInt(d, 10) : 0; }
+  function setLimit(sel, on) { var b = document.querySelector(sel); b.setAttribute('aria-disabled', String(on)); }
+
+  function koreanAmount(n) {
+    if (!n) return '';
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var rest = n % 10000;
+    var s = '';
+    if (eok) s += eok.toLocaleString('ko-KR') + '억';
+    if (man) s += (s ? ' ' : '') + man.toLocaleString('ko-KR') + '만';
+    if (!s) return n.toLocaleString('ko-KR') + '원';
+    return (rest ? '약 ' : '') + s + '원';
+  }
+
+  // 쉼표를 넣으면서 커서 자리를 지킨다
+  function formatInput(el) {
+    var pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+    var raw = intPart(el.value);
+    var d = digits(raw).replace(/^0+(?=\d)/, '').slice(0, MAX_DIGITS);
+    var before = Math.min(digits(el.value.slice(0, pos)).length, d.length);
+    var f = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+    el.value = f;
+    var count = 0, i = 0;
+    while (i < f.length && count < before) { if (/\d/.test(f[i])) count++; i++; }
+    try { el.setSelectionRange(i, i); } catch (e) {}
+  }
+
+  // 큰 숫자를 부드럽게 바꾼다
+  var anim = null, shown = 0;
+  function tweenNet(to) {
+    var el = $('#net');
+    if (anim) cancelAnimationFrame(anim);
+    if (reduceMotion) { shown = to; el.textContent = to.toLocaleString('ko-KR'); return; }
+    var from = shown, t0 = null, dur = 380;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      shown = Math.round(from + (to - from) * e);
+      el.textContent = shown.toLocaleString('ko-KR');
+      if (p < 1) anim = requestAnimationFrame(step); else { shown = to; el.textContent = to.toLocaleString('ko-KR'); }
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  // 결과 카드가 화면 아래(아직 안 보임)에 있을 때만 띠를 보인다
+  var dock = $('#dock'), heroBelow = false;
+  function updateDock() { dock.classList.toggle('show', !!last && heroBelow); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { heroBelow = !e.isIntersecting && e.boundingClientRect.top > 0; });
+      updateDock();
+    }).observe($('#hero'));
+  }
+
+  function setWarn(sel, msg) { var el = $(sel); el.textContent = msg; el.hidden = !msg; }
+  // 화면 읽기 프로그램에는 입력이 멈춘 뒤 한 번만 알린다
+  var srTimer = null;
+  function announce(msg) { clearTimeout(srTimer); srTimer = setTimeout(function () { $('#sr').textContent = msg; }, 800); }
+
+  var KEYS = ['pension', 'health', 'ltc', 'employment', 'incomeTax', 'localTax'];
+  var NAMES = { pension: '국민연금', health: '건강보험', ltc: '장기요양보험', employment: '고용보험', incomeTax: '근로소득세', localTax: '지방소득세' };
+  var last = null;
+
+  function render() {
+    var annualEl = $('#annual');
+    var annual = readMoney(annualEl);
+    $('#annual-kr').textContent = koreanAmount(annual);
+    document.querySelectorAll('.chip').forEach(function (c) {
+      c.setAttribute('aria-pressed', String(parseInt(c.dataset.won, 10) === annual));
+    });
+    $('#family-v').firstChild.nodeValue = state.family;
+    $('#children-v').firstChild.nodeValue = state.children;
+    setLimit('[data-step="family"][data-d="-1"]', state.family <= Math.max(1, state.children + 1));
+    setLimit('[data-step="family"][data-d="1"]', state.family >= 20);
+    setLimit('[data-step="children"][data-d="-1"]', state.children <= 0);
+    setLimit('[data-step="children"][data-d="1"]', state.children >= 19);
+    $('#sev-hint').textContent = state.sev
+      ? '연봉을 13개월로 나눠 월급을 계산합니다. 13번째 몫은 퇴직금으로 따로 쌓인다고 봅니다.'
+      : '연봉을 12개월로 나눠 월급을 계산합니다.';
+
+    var r = E.calc({ annual: annual, nonTax: readMoney($('#nontax')), family: state.family, children: state.children, severanceIncluded: state.sev });
+    last = r;
+    var hero = $('#hero');
+    if (!r) {
+      hero.classList.add('hero-empty');
+      tweenNet(0);
+      $('#hero-sub').textContent = '연봉을 넣으면 바로 계산됩니다.';
+      $('#ratio').textContent = '0%';
+      $('#meter-fill').style.width = '0%';
+      KEYS.forEach(function (k) { $('#amt-' + k).textContent = '0원'; $('#bar-' + k).style.width = '0%'; });
+      $('#ins-total').textContent = '0원'; $('#tax-total').textContent = '0원'; $('#ded-total').textContent = '0원';
+      $('#credit-line').hidden = true;
+      setWarn('#nontax-warn', '');
+      setWarn('#calc-warn', '');
+      announce('');
+      updateDock();
+      return;
+    }
+    hero.classList.remove('hero-empty');
+    $('.hero-num').classList.toggle('long', Math.abs(r.net) >= 1000000000);
+    tweenNet(r.net);
+    var ntIn = readMoney($('#nontax'));
+    setWarn('#nontax-warn', ntIn > r.gross
+      ? '비과세 금액이 월급보다 많아 월급 전체를 비과세로 보고 계산했습니다.'
+      : ntIn > 200000 ? '식대 비과세는 한 달 20만원까지입니다. 자가운전보조금처럼 다른 비과세 수당이 있을 때만 더 넣어 주세요.' : '');
+    setWarn('#calc-warn', r.taxable > 0 && r.taxable < 410000
+      ? '월 과세 급여가 41만원보다 적어 국민연금을 41만원 기준으로 계산했습니다. 근무 시간 등에 따라 가입 대상이 아닐 수 있어 실제와 많이 다를 수 있습니다.' : '');
+    var sub = $('#hero-sub');
+    sub.textContent = '';
+    var b1 = document.createElement('b'); b1.textContent = won(r.gross);
+    var b2 = document.createElement('b'); b2.textContent = won(r.netYear);
+    sub.appendChild(document.createTextNode('세전 월급 '));
+    sub.appendChild(b1);
+    sub.appendChild(document.createTextNode(' · 12개월이면 '));
+    sub.appendChild(b2);
+    var pct = (r.ratio * 100);
+    $('#ratio').textContent = pct.toFixed(1) + '%';
+    $('#meter-fill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+
+    KEYS.forEach(function (k) {
+      $('#amt-' + k).textContent = won(r[k]);
+      var share = r.deduction > 0 ? r[k] / r.deduction : 0;
+      $('#bar-' + k).style.width = (share * 100).toFixed(2) + '%';
+    });
+    $('#ins-total').textContent = won(r.insurance);
+    $('#tax-total').textContent = won(r.taxes);
+    $('#ded-total').textContent = won(r.deduction);
+    var cl = $('#credit-line');
+    if (r.childCredit > 0) { cl.hidden = false; $('#credit-amt').textContent = '−' + won(r.childCredit); }
+    else cl.hidden = true;
+
+    announce('한 달 예상 실수령액 ' + won(r.net) + ', 공제 합계 ' + won(r.deduction) + '.');
+    $('#dock-net').textContent = won(r.net);
+    updateDock();
+  }
+
+  // 막대 툴팁 (값이 먼저, 이름이 뒤)
+  var tip = $('#tip');
+  function showTip(row, x, y) {
+    if (!last) return;
+    var k = row.dataset.key;
+    var share = last.deduction > 0 ? last[k] / last.deduction * 100 : 0;
+    tip.querySelector('strong').textContent = won(last[k]);
+    tip.querySelector('span').textContent = NAMES[k] + ' · 공제 합계의 ' + share.toFixed(1) + '%';
+    tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2));
+    var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.classList.remove('show'); }
+  document.querySelectorAll('.row[data-key]').forEach(function (row) {
+    row.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') showTip(row, e.clientX, e.clientY); });
+    row.addEventListener('pointerleave', hideTip);
+    row.addEventListener('focus', function () { var b = row.getBoundingClientRect(); showTip(row, b.left + b.width / 2, b.top); });
+    row.addEventListener('blur', hideTip);
+  });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  ['#annual', '#nontax'].forEach(function (sel) {
+    $(sel).addEventListener('input', function (e) { formatInput(e.target); render(); });
+  });
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () { $('#annual').value = parseInt(c.dataset.won, 10).toLocaleString('ko-KR'); render(); });
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.sev = b.dataset.sev === '1';
+      document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  document.querySelectorAll('.step-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-disabled') === 'true') return;
+      var key = b.dataset.step, d = parseInt(b.dataset.d, 10);
+      if (key === 'family') {
+        state.family = Math.min(20, Math.max(Math.max(1, state.children + 1), state.family + d));
+      } else {
+        state.children = Math.min(19, Math.max(0, state.children + d));
+        if (state.children + 1 > state.family) state.family = state.children + 1;  // 자녀는 부양가족에 들어 있다
+      }
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
