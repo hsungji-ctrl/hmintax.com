@@ -523,7 +523,7 @@
       </section>
 
       <section class="card cta" aria-label="상담 안내">
-        <p><b>직원 급여 신고나 4대보험, 연말정산</b>이 걱정되시면 세무회계 해민에 문의해 주세요.</p>
+        <p><b>직원 급여 원천징수나 연말정산</b>이 걱정되시면 세무회계 해민에 문의해 주세요.</p>
         <a class="cta-btn" href="https://hmintax.com/#contact">상담 문의하기 <span aria-hidden="true">→</span></a>
       </section>
     </div>
@@ -580,6 +580,7 @@
     pensionBaseMax: 6590000,
     healthRate: 719,         // 1만분의 719 = 7.19% (근로자는 절반)
     ltcRate: 9994,           // 100만분의 9994 = 0.9994%
+    ltcRatio: 1390,          // 건강보험료에 곱하는 비율 1만분의 1390. 0.9994 ÷ 7.19 = 0.13899…를 소수점 다섯째 자리에서 반올림(노인장기요양보험법 제9조 제1항)
     employmentRate: 10,      // 1천분의 10 = 1.0%
     child1: 20830, child2: 45830, childExtra: 33330
   };
@@ -649,7 +650,7 @@
     }
     var healthTotal = floor10(taxable * RATES.healthRate / 10000);
     var health = floor10(healthTotal / 2);
-    var ltcTotal = floor10(healthTotal * RATES.ltcRate / (RATES.healthRate * 100));
+    var ltcTotal = floor10(healthTotal * RATES.ltcRatio / 10000);
     var ltc = floor10(ltcTotal / 2);
     var employment = floor10(taxable * RATES.employmentRate / 1000);
 
