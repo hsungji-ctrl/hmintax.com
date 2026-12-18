@@ -254,6 +254,15 @@ img { max-width: 100%; }
 .post-note { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
 .post-cta { margin-top: 28px; padding: 22px 24px; border-radius: var(--radius); background: var(--tint); display: grid; gap: 12px; }
 .post-cta .cta-row { margin-top: 2px; }
+/* 본문 속 계산기 배너(원고 md에 <div class="calc-banner"> 블록으로 넣는다) */
+.calc-banner { margin-top: 32px; }
+.calc-banner a { display: grid; gap: 6px; padding: 24px 26px; border-radius: var(--radius); background: var(--teal); color: var(--on-teal); text-decoration: none; box-shadow: var(--shadow); transition: transform .15s ease; }
+.calc-banner a:hover { transform: translateY(-2px); }
+.calc-banner-kicker { font-size: 0.88rem; opacity: 0.85; }
+.calc-banner-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.2vw, 1.5rem); line-height: 1.4; }
+.calc-banner-desc { font-size: 0.98rem; line-height: 1.65; opacity: 0.92; }
+.calc-banner-go { justify-self: start; margin-top: 10px; padding: 10px 20px; border-radius: 999px; background: var(--on-teal); color: var(--teal); font-weight: 700; font-size: 0.98rem; line-height: 1.2; }
+.calc-banner a:hover .calc-banner-go { text-decoration: underline; }
 .related { margin-top: 44px; }
 .related h2 { font-size: 1.25rem; }
 .column-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -275,6 +284,8 @@ img { max-width: 100%; }
 .js-tabs .column-group .column-list { margin-top: 0; }
 @media (max-width: 640px) {
   .brief, .post-cta { padding: 18px 16px; }
+  .calc-banner a { padding: 20px 18px; }
+  .calc-banner-go { justify-self: stretch; text-align: center; }
   .column-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .column-tab { padding: 8px 10px; font-size: 0.92rem; }
   .column-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -282,3 +293,4 @@ img { max-width: 100%; }
   .table-wrap caption { padding: 10px; }
   .table-wrap th, .table-wrap td { padding: 9px 8px; white-space: normal; overflow-wrap: break-word; }
 }
+@media (prefers-reduced-motion: reduce) { .calc-banner a { transition: none; } .calc-banner a:hover { transform: none; } }
