@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법인 전환, 해? 하지마? 36가지 정리본 | 세무회계 해민</title>
+<meta name="description" content="개인사업자 법인 전환, 사장님 한마디 36가지에 조건까지 붙인 정리본. 세무회계 해민, 대표세무사 백민희.">
+<link rel="canonical" href="https://hmintax.com/guide/incorporation-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="세무회계 해민">
+<meta property="og:title" content="법인 전환, 해? 하지마? 36가지 정리본 | 세무회계 해민">
+<meta property="og:description" content="개인사업자 법인 전환, 사장님 한마디 36가지에 조건까지 붙인 정리본. 세무회계 해민, 대표세무사 백민희.">
+<meta property="og:url" content="https://hmintax.com/guide/incorporation-checklist/">
+<meta property="og:image" content="https://hmintax.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ead8; --panel:#ffffff; --ink:#1d2d2c; --sub:#4c5f5d; --teal:#195558; --line:#e6dcc6;
+  --no:#dc2626; --no-bg:#fee2e2; --no-ink:#991b1b;
+  --go:#16a34a; --go-bg:#dcfce7; --go-ink:#166534;
+  --calc:#f4c70f; --calc-bg:#fef3c7; --calc-ink:#854d0e;
+  --head:"Jua","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding:30px 16px 132px}
+.kicker{text-align:center;font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.02em}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,9.6vw,54px);line-height:1.15;margin:10px 0 10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px}
+h1 .box{background:var(--calc);border-radius:14px;padding:4px 16px 2px}
+.lead{text-align:center;font-family:var(--head);font-size:clamp(19px,5.2vw,24px);color:var(--teal);margin:0 0 18px}
+.intro{background:var(--panel);border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 24px rgba(87,66,20,.10)}
+.intro p{margin:0 0 10px}
+.intro p:last-child{margin:0}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.jump a{display:block;text-align:center;text-decoration:none;font-family:var(--head);font-size:clamp(15px,4.2vw,19px);border-radius:12px;padding:10px 4px 8px;color:#fff}
+.jump a b{display:block;font-weight:400;font-size:.82em;opacity:.92}
+.jump .no{background:var(--no)} .jump .go{background:var(--go)} .jump .calc{background:var(--calc);color:var(--ink)}
+.small{font-size:15px;color:var(--sub)}
+
+section{margin-top:34px}
+.band{font-family:var(--head);font-size:clamp(26px,7vw,34px);color:#fff;border-radius:16px;padding:12px 18px 9px;display:flex;justify-content:space-between;align-items:baseline;scroll-margin-top:12px}
+.band span{font-size:.62em;opacity:.95}
+.no .band{background:var(--no)} .go .band{background:var(--go)} .calc .band{background:var(--calc);color:var(--ink)}
+h3{font-family:var(--head);font-weight:400;font-size:20px;margin:22px 4px 10px}
+.no h3{color:var(--no-ink)} .go h3{color:var(--go-ink)} .calc h3{color:var(--calc-ink)}
+
+.card{display:grid;grid-template-columns:34px 1fr;gap:0 10px;background:var(--panel);border-radius:18px;padding:14px 16px 14px 12px;margin:0 0 10px;cursor:pointer;border:2px solid transparent;box-shadow:0 3px 10px rgba(87,66,20,.07);break-inside:avoid}
+.card input{position:absolute;opacity:0;width:1px;height:1px}
+.tick{width:28px;height:28px;border-radius:9px;border:2px solid #cdbf9f;background:#fffdf7;margin-top:2px;display:grid;place-items:center;font-size:19px;line-height:1;color:transparent}
+.card input:focus-visible + .tick{outline:3px solid var(--teal);outline-offset:2px}
+.no .card.on{border-color:var(--no);background:#fffafa} .no .card.on .tick{background:var(--no);border-color:var(--no);color:#fff}
+.go .card.on{border-color:var(--go);background:#f9fffb} .go .card.on .tick{background:var(--go);border-color:var(--go);color:#fff}
+.calc .card.on{border-color:#d9a900;background:#fffdf3} .calc .card.on .tick{background:var(--calc);border-color:#d9a900;color:var(--ink)}
+.say{font-family:var(--head);font-size:clamp(19px,5.2vw,22px);line-height:1.3}
+.num{font-family:var(--body);font-size:13px;font-weight:700;color:var(--sub);margin-right:6px;vertical-align:2px}
+.reel{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:1px 8px 2px;margin-left:6px;vertical-align:3px}
+.ans{font-weight:700;margin:6px 0 8px}
+.ans i{font-style:normal;font-family:var(--head);font-weight:400;border-radius:8px;padding:1px 8px 0;margin-right:6px;font-size:.95em;white-space:nowrap}
+.no .ans{color:var(--no-ink)} .no .ans i{background:var(--no-bg)}
+.go .ans{color:var(--go-ink)} .go .ans i{background:var(--go-bg)}
+.calc .ans{color:var(--calc-ink)} .calc .ans i{background:var(--calc-bg)}
+.cond{font-size:15.5px;color:#34413f;background:#f7f3e9;border-radius:12px;padding:9px 12px}
+.cond b{font-size:12.5px;color:var(--teal);margin-right:6px;white-space:nowrap}
+
+.foot{margin-top:36px;background:var(--panel);border-radius:22px;padding:20px 18px;box-shadow:0 10px 24px rgba(87,66,20,.10)}
+.foot ul{margin:0 0 14px;padding-left:20px;font-size:15.5px;color:#34413f}
+.foot li{margin-bottom:6px}
+.both{font-family:var(--head);font-size:clamp(20px,5.4vw,24px);text-align:center;margin:0 0 14px}
+.sign{font-family:var(--head);font-size:clamp(19px,5vw,23px);color:var(--teal);text-align:center;margin:14px 0 4px}
+.ask{text-align:center;font-size:15.5px;color:var(--sub);margin:0}
+details{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;font-size:14px;color:var(--sub)}
+summary{cursor:pointer;font-weight:700;color:var(--teal)}
+details ol{padding-left:26px;margin:10px 0 0}
+details li{margin-bottom:3px}
+
+.tally{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(87,66,20,.12);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.tally .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.tally .t{font-size:13.5px;color:var(--sub);font-weight:700;margin-right:2px}
+.chip{font-family:var(--head);font-size:17px;border-radius:999px;padding:5px 12px 3px;white-space:nowrap}
+.chip.no{background:var(--no-bg);color:var(--no-ink)} .chip.go{background:var(--go-bg);color:var(--go-ink)} .chip.calc{background:var(--calc-bg);color:var(--calc-ink)}
+.reset{border:1px solid #cdbf9f;background:#fff;border-radius:999px;font:inherit;font-size:13px;padding:4px 10px;color:var(--sub);cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.tally .in{flex-wrap:nowrap;gap:6px}.tally .t{display:none}.chip{font-size:15px;padding:5px 9px 3px}.reset{padding:4px 8px}}
+
+@media print{
+  body{background:#fff;font-size:12.5pt}
+  .wrap{padding:0;max-width:none}
+  .tally,.jump,.howto{display:none}
+  .card,.intro,.foot{box-shadow:none;border:1px solid #ddd}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details{display:block} details > *{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">세무회계 해민 릴스 정리본</div>
+  <h1><span>법인 전환,</span><span class="box">해? 하지마?</span></h1>
+  <p class="lead">사장님 한마디 36가지, 조건까지 붙였어요</p>
+
+  <div class="intro">
+    <nav class="jump" aria-label="묶음 바로 가기">
+      <a class="no" href="#no">하지 마세요<b>17가지</b></a>
+      <a class="go" href="#go">하세요<b>12가지</b></a>
+      <a class="calc" href="#calc">계산부터<b>7가지</b></a>
+    </nav>
+    <p>법인 전환은 세금 액수보다 <b>번 돈을 어떻게 쓸지</b>가 먼저예요. 영상에 나온 11가지에, 영상에 다 못 넣은 25가지를 더했어요.</p>
+    <p class="small howto">내 얘기다 싶은 줄을 눌러 체크해 보세요. 어느 쪽이 많은지 화면 아래에서 세어 드려요.</p>
+  </div>
+
+<section class="no">
+<h2 class="band" id="no">하지 마세요 <span>17가지</span></h2>
+<h3>번 돈을 바로 꺼내 써야 한다면</h3>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="1번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">1</span>「법인세 10%라길래」<span class="reel">영상</span></span><div class="ans"><i>하지 마세요</i>꺼낼 때 소득세가 또 붙어요.</div><div class="cond"><b>조건</b>10%는 이익 2억 원까지, 그 위는 20%예요(200억 원까지). 법인에 남겨 둘 돈이 있어야 차이가 나요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="2번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">2</span>「번 돈은 바로바로 내가 써야 해」<span class="reel">영상</span></span><div class="ans"><i>하지 마세요</i>그냥 가져가면 회사한테 빌린 돈이 되고 이자까지 붙어요.</div><div class="cond"><b>조건</b>급여, 배당, 퇴직금처럼 정해진 길로 꺼내면 빌린 돈이 아니에요. 그 길마다 소득세는 내요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="3번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">3</span>「애 교육비가 많이 들어」<span class="reel">영상</span></span><div class="ans"><i>하지 마세요</i>남겨 둘 돈이 없으면 법인 이득도 작아요.</div><div class="cond"><b>조건</b>쓰려면 급여나 배당으로 꺼내야 하고 그때 소득세를 내요. 번 돈을 거의 다 꺼내 쓰면 세율 차이를 누릴 돈이 안 남아요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="4번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">4</span>「집 살 거야」<span class="reel">영상</span></span><div class="ans"><i>하지 마세요</i>법인 돈은 내 돈이 아니고, 법인 이름으로 사면 취득세만 12%예요.</div><div class="cond"><b>조건</b>수도권 1억 원, 그 밖 2억 원 이하 주택(시가표준액)은 12%가 아닐 수 있어요. 재개발·재건축 구역 안이거나, 서울 등 과밀억제권역에 세운 지 5년이 안 된 법인이면 달라질 수 있어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="5번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">5</span>「이익이 아직 얼마 안 돼」</span><div class="ans"><i>하지 마세요</i>세율 차이보다 꺼낼 때 세금이 더 커요.</div><div class="cond"><b>조건</b>이익이 작을 때는 개인 소득세율도 낮아요(6%부터). 법인은 장부와 등기 같은 일이 늘어요.</div></span></label>
+<h3>이미 받는 혜택, 이미 걸린 규칙이 있다면</h3>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="6번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">6</span>「창업감면 받고 있어」<span class="reel">영상</span></span><div class="ans"><i>하지 마세요</i>그냥 법인을 새로 세우면 남은 감면이 끊겨요.</div><div class="cond"><b>조건</b>현물출자나 사업양수도로 요건을 맞춰 전환하면 남은 감면 기간을 법인이 이어받아요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="7번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">7</span>「성실신고 피하려고. 이미 대상이야」<span class="reel">영상</span></span><div class="ans"><i>하지 마세요</i>전환해도 3년은 성실신고 확인을 받아요.</div><div class="cond"><b>조건</b>법인을 세운 해나 그 전 해에 성실신고 대상이었다면 3년이 적용돼요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="8번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">8</span>「임대업인데 직원이 없어」</span><div class="ans"><i>하지 마세요</i>10% 구간 없이 20%부터예요.</div><div class="cond"><b>조건</b>세 가지가 모두 맞을 때예요. 임대, 이자, 배당 수입이 매출의 절반 이상이고, 직원이 5명 미만이고, 대표와 가족 등의 지분이 절반을 넘을 때.</div></span></label>
+<h3>장부와 증빙이 아직이라면</h3>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="9번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">9</span>「증빙 없는 비용이 많아」</span><div class="ans"><i>하지 마세요</i>법인은 나간 돈마다 증빙이 있어야 해요.</div><div class="cond"><b>조건</b>개인도 증빙은 필요해요. 법인은 누가 가져갔는지 모르는 돈을 대표가 가져간 것으로 보고, 대표에게 소득세를 매겨요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="10번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">10</span>「신고 못 하는 인건비가 있어」</span><div class="ans"><i>하지 마세요</i>증빙 없이 나간 돈은 대표가 가져간 걸로 봐요.</div><div class="cond"><b>조건</b>일한 사람 이름으로 신고하면 비용이 돼요. 신고할 수 있게 바꾼 뒤에 전환을 따져요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="11번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">11</span>「사업 통장이랑 생활비 통장이 하나야」</span><div class="ans"><i>하지 마세요</i>섞어 쓰면 대표가 빌려 간 돈이 돼요.</div><div class="cond"><b>조건</b>법인 통장에서 생활비가 나가면 그때마다 빌린 돈으로 쌓이고 이자도 따져요. 통장부터 나눠요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="12번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">12</span>「장부 쓰는 게 귀찮아」</span><div class="ans"><i>하지 마세요</i>법인은 무조건 복식부기예요.</div><div class="cond"><b>조건</b>개인은 규모가 작으면 간편장부로 신고할 수 있어요. 법인은 규모와 상관없어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="13번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">13</span>「일 안 하는 가족한테 월급 주려고」</span><div class="ans"><i>하지 마세요</i>실제로 일해야 비용으로 인정돼요.</div><div class="cond"><b>조건</b>근로계약서나 출근, 업무 기록이 없으면 비용에서 빠질 수 있어요. 그 돈은 대표가 가져간 것으로 봐요(심판 사례).</div></span></label>
+<h3>그 이유 하나뿐이라면</h3>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="14번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">14</span>「올해 적자야」</span><div class="ans"><i>하지 마세요</i>개인 때 쌓인 적자는 법인으로 못 가져가요.</div><div class="cond"><b>조건</b>장부로 신고한 개인 적자는 15년 동안 내 다른 소득에서 뺄 수 있어요. 법인에서 받는 월급에서 빼려면 5월에 종합소득세 신고를 해요(임대업 적자는 따로). 법인 이익에서는 못 빼요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="15번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">15</span>「몇 년 안에 접을 수도 있어」</span><div class="ans"><i>하지 마세요</i>법인은 닫을 때도 절차와 세금이 있어요.</div><div class="cond"><b>조건</b>해산 등기와 청산 절차를 거쳐요. 남은 재산이 자본금과 쌓인 이익보다 많으면 법인이 법인세를 내고, 내가 넣은 돈보다 많이 나눠 받으면 그만큼 배당으로 보고 소득세를 내요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="16번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">16</span>「법인 차 타고 싶어서」</span><div class="ans"><i>하지 마세요</i>개인사업자도 업무용 차 비용은 경비가 돼요.</div><div class="cond"><b>조건</b>업무에 쓴 만큼만 인정돼요. 복식부기 의무가 있는 개인사업자는 차 감가상각비를 한 해 700만 원(전기·수소차 1,000만 원)까지 넣고, 넘는 금액은 다음 해로 넘겨요. 이 한도는 법인도 같아요. <span style="white-space:nowrap">(27년 기준)</span></div></span></label>
+<label class="card"><input type="checkbox" data-kind="no" aria-label="17번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">17</span>「남들이 다 하길래」</span><div class="ans"><i>하지 마세요</i>내 돈 쓰는 방식부터 보세요.</div><div class="cond"><b>덧붙임</b>이 정리본에서 내 얘기가 어느 쪽에 더 많은지부터 세어 보세요.</div></span></label>
+</section>
+
+<section class="go">
+<h2 class="band" id="go">하세요 <span>12가지</span></h2>
+<h3>돈을 회사에 남기거나 밖에서 받는다면</h3>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="18번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">18</span>「번 돈을 회사에 남겨서 다시 투자할 거야」</span><div class="ans"><i>하세요</i>남긴 돈에는 법인세만 붙어요.</div><div class="cond"><b>조건</b>법인세는 이익 2억 원까지 10%, 그 위는 20%예요(200억 원까지). 나중에 꺼낼 때는 소득세를 내요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="19번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">19</span>「소득세를 35% 넘게 내고 있어」</span><div class="ans"><i>하세요</i>법인세는 이익 2억 원까지 10%예요.</div><div class="cond"><b>조건</b>35%는 세금 매기는 소득이 8,800만 원을 넘을 때부터예요. 번 돈을 다 꺼내 쓰면 차이가 줄어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="20번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">20</span>「투자 받을 거야」<span class="reel">영상</span></span><div class="ans"><i>하세요</i>지분을 나눠 주려면 법인이어야 해요.</div><div class="cond"><b>덧붙임</b>투자자는 돈을 넣고 주식을 받아요. 개인사업자에게는 나눠 줄 주식이 없어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="21번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">21</span>「동업할 거야」</span><div class="ans"><i>하세요</i>지분으로 몫을 나눌 수 있어요.</div><div class="cond"><b>덧붙임</b>개인도 공동사업자로 동업할 수 있어요. 법인은 몫을 주식 수로 나누고 넘길 수 있어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="22번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">22</span>「큰 거래처가 법인만 받아 줘」</span><div class="ans"><i>하세요</i>그럼 세금보다 매출이 먼저예요.</div><div class="cond"><b>덧붙임</b>세금이 조금 늘어도 그 거래로 남는 돈이 더 큰지 같이 따져요.</div></span></label>
+<h3>선을 넘기 전이라면</h3>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="23번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">23</span>「내년에 성실신고 선을 넘을 것 같아」<span class="reel">영상</span></span><div class="ans"><i>하세요</i>넘기 전에 가야 3년 규정을 피해요.</div><div class="cond"><b>조건</b>선은 업종에 따라 한 해 매출 15억, 7억 5천만, 5억 원 이상이에요. 올해 이미 넘었다면 내년에 법인을 세워도 3년이 적용돼요.</div></span></label>
+<h3>대표 몫을 제도로 챙기고 싶다면</h3>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="24번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">24</span>「내 월급도 경비로 잡고 싶어」</span><div class="ans"><i>하세요</i>법인 대표 월급은 회사 비용이에요.</div><div class="cond"><b>조건</b>개인사업자 본인 월급은 경비가 아니에요. 법인도 상여는 미리 정해 둔 기준 안에서만 비용이 돼요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="25번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">25</span>「나도 퇴직금 받고 싶어」</span><div class="ans"><i>하세요</i>규정을 만들면 법인 대표도 받을 수 있어요.</div><div class="cond"><b>조건</b>정관이나 정관이 맡긴 규정에 금액을 정해 둬야 해요. 없으면 1년 급여의 10%에 일한 햇수를 곱한 만큼만 회사 비용이에요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="26번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">26</span>「단골 많고 이익이 꾸준해」<span class="reel">영상</span></span><div class="ans"><i>하세요</i>전환할 때 영업권 값을 받을 수 있어요.</div><div class="cond"><b>조건</b>값은 감정평가 등으로 정해요. 받은 돈의 60%는 경비로 보고 나머지가 그해 내 소득에 합쳐져요. 건물과 함께 넘기면 계산이 달라요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="27번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">27</span>「재산이 많아서 건보료가 무거워」</span><div class="ans"><i>하세요</i>법인 대표는 월급 기준으로 내요.</div><div class="cond"><b>조건</b>월급에 붙는 건강보험료는 회사와 반씩 내요. 월급 외 소득이 한 해 2천만 원을 넘으면 넘는 만큼 따로 붙어요.</div></span></label>
+<h3>가족과 함께 간다면</h3>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="28번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">28</span>「가족이 실제로 같이 일해」<span class="reel">영상</span></span><div class="ans"><i>하세요</i>급여와 배당으로 소득을 나눌 수 있어요.</div><div class="cond"><b>조건</b>급여는 같은 일을 하는 다른 직원 수준까지 비용이에요. 배당은 가진 지분만큼 받아야 해요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="go" aria-label="29번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">29</span>「자녀한테 물려줄 사업이야」<span class="reel">영상</span></span><div class="ans"><i>하세요</i>주식으로 조금씩 넘길 수 있어요.</div><div class="cond"><b>조건</b>넘길 때마다 주식 값을 매겨 증여세를 따져요. 자녀는 10년 동안 5천만 원(미성년 2천만 원)까지 공제돼요. 전환 때 양도세를 미뤘다면, 5년 안에 주식을 절반 이상 넘길 때 그 양도세가 나올 수 있어요.</div></span></label>
+</section>
+
+<section class="calc">
+<h2 class="band" id="calc">계산부터 <span>7가지</span></h2>
+<h3>한마디로 못 가르는 것</h3>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="30번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">30</span>「직원이 많아」</span><div class="ans"><i>계산부터</i>직원 수만으로는 못 갈라요.</div><div class="cond"><b>덧붙임</b>인건비는 개인도 법인도 경비예요. 이익 크기와 번 돈 쓰는 방식을 같이 봐요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="31번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">31</span>「내 건물에서 장사해」</span><div class="ans"><i>계산부터</i>건물이 법인으로 넘어가면 양도세와 취득세가 나와요.</div><div class="cond"><b>조건</b>요건을 맞춘 현물출자나 사업양수도면 양도세는 법인이 그 건물을 팔 때로 미뤄져요. 취득세는 절반으로 줄어요(2027년 말까지, 부동산 임대·공급업 제외). 5년 안에 사업을 접거나, 건물을 팔거나 세놓거나, 주식을 절반 이상 넘기면 다시 낼 수 있어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="32번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">32</span>「노란우산 넣고 있어」</span><div class="ans"><i>계산부터</i>전환 방식에 따라 해지 조건이 달라져요.</div><div class="cond"><b>조건</b>법인 대표로 계약을 이어 갈 수도 있어요. 이어 가면 총급여 8천만 원 이하일 때만 소득공제를 받아요(2016년 이후 가입분).</div></span></label>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="33번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">33</span>「건보료 줄이려고」</span><div class="ans"><i>계산부터</i>재산이 많으면 유리하고, 월급 외 소득이 많으면 더 내요.</div><div class="cond"><b>조건</b>직원 없는 개인사업자는 소득과 재산으로, 법인 대표는 월급으로 보험료를 매겨요. 월급 외 소득이 한 해 2천만 원을 넘으면 따로 붙어요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="34번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">34</span>「배당으로 가족한테 나눠 주려고」</span><div class="ans"><i>계산부터</i>지분과 다르게 주면 증여세가 나와요.</div><div class="cond"><b>조건</b>배당은 가진 지분만큼 받는 게 기준이에요. 한 사람의 이자와 배당이 한 해 2천만 원 이하면 받을 때 떼는 15.4%(소득세 14%와 지방소득세)로 끝나요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="35번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">35</span>「빚 책임이 무서워」</span><div class="ans"><i>계산부터</i>대표가 보증을 서면 책임은 그대로예요.</div><div class="cond"><b>조건</b>법인이 세금을 못 내면, 가족과 합쳐 지분이 절반을 넘는 주주가 지분만큼 책임져요.</div></span></label>
+<label class="card"><input type="checkbox" data-kind="calc" aria-label="36번 내 얘기예요"><span class="tick" aria-hidden="true">✓</span><span class="body"><span class="say"><span class="num">36</span>「대출 받아야 해」</span><div class="ans"><i>계산부터</i>이건 은행에 먼저 물어보세요.</div><div class="cond"><b>덧붙임</b>지금 쓰는 사업자 대출을 법인이 이어받을 수 있는지는 은행마다 달라요.</div></span></label>
+</section>
+
+  <div class="foot">
+    <p class="both">양쪽에 다 걸리면 계산이 먼저예요</p>
+    <ul>
+      <li>한마디로 줄인 답이라 조건을 붙였어요. 실제 판단은 이익, 재산, 가족 상황에 따라 달라져요.</li>
+      <li>「이익」은 세금을 매기는 기준 금액을 뜻해요(세법 말로 과세표준). 장부의 이익과 조금 다를 수 있어요.</li>
+      <li>2026년 12월에 시행 중인 법령 기준이에요. 법이 바뀌면 숫자도 달라져요.</li>
+    </ul>
+    <p class="sign">세무회계 해민, 대표세무사 백민희</p>
+    <p class="home" style="margin:6px 0 0"><a href="/">세무회계 해민 홈페이지</a></p>
+    <p class="ask">헷갈리는 번호가 있으면 인스타그램 댓글이나 DM으로 물어보세요.</p>
+    <details>
+      <summary>근거 법령 보기</summary>
+      <ol>
+        <li value="1">법인세법 제55조 제1항</li>
+        <li value="2">법인세법 제52조, 시행령 제89조</li>
+        <li value="3">소득세법(근로소득, 배당소득)</li>
+        <li value="4">지방세법 제13조의2 제1항 제1호, 제13조 제2항, 시행령 제27조 제3항, 제28조의2 제1호</li>
+        <li value="5">소득세법 제55조 제1항</li>
+        <li value="6">조세특례제한법 제6조 제10항 제2호, 제32조 제4항</li>
+        <li value="7">법인세법 제60조의2 제1항 제2호, 시행령 제97조의4 제4항</li>
+        <li value="8">법인세법 제55조 제1항 제2호, 제60조의2 제1항 제1호, 시행령 제42조 제2항, 제97조의4 제2항</li>
+        <li value="9">법인세법 시행령 제106조 제1항 제1호</li>
+        <li value="10">법인세법 시행령 제106조 제1항 제1호</li>
+        <li value="11">법인세법 제52조, 시행령 제89조</li>
+        <li value="12">법인세법 제112조, 소득세법 제160조</li>
+        <li value="13">법인세법 제19조, 시행령 제43조 제3항, 제106조</li>
+        <li value="14">소득세법 제45조</li>
+        <li value="15">법인세법 제79조, 소득세법 제17조 제2항 제3호</li>
+        <li value="16">소득세법 제33조의2, 법인세법 제27조의2</li>
+        <li value="18">법인세법 제55조 제1항</li>
+        <li value="19">소득세법 제55조 제1항, 법인세법 제55조 제1항</li>
+        <li value="23">소득세법 시행령 제133조 제1항, 법인세법 시행령 제97조의4 제4항</li>
+        <li value="24">법인세법 시행령 제43조 제2항, 소득세법 기본통칙 27-55…3</li>
+        <li value="25">법인세법 시행령 제44조 제4항·제5항</li>
+        <li value="26">소득세법 제21조 제1항 제7호, 제94조 제1항 제4호, 시행령 제87조</li>
+        <li value="27">국민건강보험법 제71조, 제76조, 시행령 제41조 제4항</li>
+        <li value="28">법인세법 시행령 제43조 제3항, 상속세 및 증여세법 제41조의2, 상법 제464조</li>
+        <li value="29">상속세 및 증여세법 제53조, 조세특례제한법 제32조 제5항, 시행령 제29조 제7항</li>
+        <li value="31">조세특례제한법 제32조, 지방세특례제한법 제57조의2 제4항</li>
+        <li value="32">조세특례제한법 제86조의3 제1항</li>
+        <li value="33">국민건강보험법 제6조, 제71조, 시행령 제41조 제4항</li>
+        <li value="34">상속세 및 증여세법 제41조의2, 소득세법 제14조 제3항 제6호, 제129조 제1항 제2호, 지방세법 제103조의13 제1항, 상법 제464조</li>
+        <li value="35">국세기본법 제39조</li>
+      </ol>
+    </details>
+  </div>
+</div>
+
+<div class="tally" role="status" aria-live="polite">
+  <div class="in">
+    <span class="t">체크한 내 얘기</span>
+    <span class="chip no">하지 마세요 <span id="c-no">0</span></span>
+    <span class="chip go">하세요 <span id="c-go">0</span></span>
+    <span class="chip calc">계산부터 <span id="c-calc">0</span></span>
+    <button class="reset" id="reset" type="button">지우기</button>
+  </div>
+</div>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('.card input');
+  var out = {no:document.getElementById('c-no'), go:document.getElementById('c-go'), calc:document.getElementById('c-calc')};
+  function sync(){
+    var n = {no:0, go:0, calc:0};
+    boxes.forEach(function(b){
+      b.closest('.card').classList.toggle('on', b.checked);
+      if (b.checked) n[b.dataset.kind]++;
+    });
+    for (var k in n) out[k].textContent = n[k];
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', sync); });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; }); sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
