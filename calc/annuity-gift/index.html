@@ -188,6 +188,12 @@ footer .disclaimer {
   background: var(--honey-tint); border: 2px solid var(--honey); border-radius: 14px; padding: 16px 16px;
 }
 footer .disclaimer strong { color: var(--warn-ink); font-size: 1.12rem; }
+.disclaimer-top {
+  margin: 18px 0; color: var(--ink); font-size: 0.92rem; line-height: 1.7;
+  background: var(--honey-tint); border: 1px solid var(--honey); border-radius: 14px; padding: 14px 16px;
+}
+.disclaimer-top strong { color: var(--warn-ink); }
+.disclaimer-top p { margin: 0; }
 [hidden] { display: none !important; }
 @media (min-width: 620px) {
   .card { padding: 22px 22px; } .result { padding: 22px; } .cta { padding: 26px 22px; }
@@ -215,6 +221,10 @@ footer .disclaimer strong { color: var(--warn-ink); font-size: 1.12rem; }
       <li>2026년 12월 현재 법령 기준 추정</li>
     </ul>
   </section>
+
+  <aside class="disclaimer-top" aria-label="이용 전 안내">
+    <p>이 계산기는 2026년 12월 현재 법령을 단순하게 적용한 <strong>추정</strong>이며, <strong>실제 세액과 다를 수 있습니다.</strong> 세금은 가족 관계, 이전 증여, 약정 내용에 따라 달라지므로 <strong>실행 전에 반드시 개별 검토가 필요합니다.</strong> 계산 결과는 세무 자문이나 신고 대행이 아닙니다. 이 결과만 보고 한 신고와 거래로 생긴 불이익에 대해, 세무회계 해민은 책임지지 않습니다.</p>
+  </aside>
 
   <section class="card" aria-labelledby="in-h">
     <h2 id="in-h">입력</h2>
@@ -294,7 +304,7 @@ footer .disclaimer strong { color: var(--warn-ink); font-size: 1.12rem; }
 
   <footer>
     <p class="sign">세무회계 해민, 대표세무사 백민희</p>
-    <p class="disclaimer">이 계산기는 2026년 12월 현재 법령을 단순하게 적용한 <strong>추정</strong>이며, <strong>실제 세액과 다를 수 있습니다.</strong> 세금은 가족 관계, 이전 증여, 약정 내용에 따라 달라지므로 <strong>실행 전에 반드시 개별 검토가 필요합니다.</strong> 계산 결과는 세무 자문이나 신고 대행이 아닙니다.</p>
+    <p class="disclaimer">이 계산기는 2026년 12월 현재 법령을 단순하게 적용한 <strong>추정</strong>이며, <strong>실제 세액과 다를 수 있습니다.</strong> 세금은 가족 관계, 이전 증여, 약정 내용에 따라 달라지므로 <strong>실행 전에 반드시 개별 검토가 필요합니다.</strong> 계산 결과는 세무 자문이나 신고 대행이 아닙니다. 이 결과만 보고 한 신고와 거래로 생긴 불이익에 대해, 세무회계 해민은 책임지지 않습니다.</p>
   </footer>
   <p style="margin:14px 0 0;text-align:center;font-size:0.78rem;line-height:1.6;color:#6b7280">© 2026 세무회계 해민. 이 계산기의 화면과 계산 프로그램은 저작물입니다.<br>허락 없이 복제하거나 다른 곳에 올릴 수 없습니다.</p>
 </main>
