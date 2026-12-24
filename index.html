@@ -250,6 +250,20 @@ footer strong { color: var(--ink); font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 </style>
+<!-- 방문 통계 -->
+<script>
+(function () {
+  if (location.hostname !== 'hmintax.com') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-TKQH12FLH1', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TKQH12FLH1';
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 
@@ -422,6 +436,7 @@ footer strong { color: var(--ink); font-weight: 400; }
     <p><strong>세무회계 해민</strong> · 대표세무사 백민희</p>
     <p>경기도 의정부시 문충로 92 (고산동) 고산법조타워 903호 · 0507-1314-8461 · 평일 09:30 ~ 17:30</p>
     <p>2013년 세무사 시험 합격 · 대기업 재무·세무팀장, 대형 세무법인을 거쳐 세무회계 해민 설립</p>
+    <p class="stat-note" style="font-size:0.78rem;opacity:0.8">이 홈페이지는 방문 통계를 위해 쿠키를 쓰는 구글 애널리틱스를 사용합니다. 계산기에 넣은 내용은 수집하지 않습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">구글의 정보 이용 안내</a></p>
   </div>
 </footer>
 
